@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CornMiner.top - Máy chủ Minecraft Việt Nam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .halloween-bg {
+            background: linear-gradient(135deg, #1a0b2e 0%, #2d1b3d 25%, #4a2c5a 50%, #6b3e7a 75%, #8b4f9b 100%);
+        }
+        
+        .corn-gradient {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffcc02 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(255, 107, 53, 0.3);
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b35, #ffcc02);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 25px rgba(255, 107, 53, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(255, 107, 53, 0.7); }
+        }
+        
+        .minecraft-font {
+            font-family: 'Courier New', monospace;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.8);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .leaderboard-item {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 204, 2, 0.1));
+            border-left: 5px solid;
+            transition: all 0.3s ease;
+        }
+        
+        .leaderboard-item:hover {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(255, 204, 2, 0.2));
+            transform: translateX(8px);
+        }
+        
+        .rank-1 { border-left-color: #ffd700; }
+        .rank-2 { border-left-color: #c0c0c0; }
+        .rank-3 { border-left-color: #cd7f32; }
+        .rank-other { border-left-color: #ff6b35; }
+        
+        .news-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .news-card:hover {
+            border-color: rgba(255, 107, 53, 0.4);
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 204, 2, 0.05));
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.9));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: end;
+            padding: 1.5rem;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .server-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 700;
+        }
+        
+        .status-online {
+            background: rgba(255, 107, 53, 0.2);
+            color: #ff6b35;
+            border: 2px solid rgba(255, 107, 53, 0.4);
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ff6b35;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+        }
+        
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 650px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: linear-gradient(45deg, #1a0b2e, #2d1b3d);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+        }
+        
+        .map-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #d1d5db;
+            text-align: center;
+        }
+        
+        .floating-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .corn-text {
+            background: linear-gradient(135deg, #ff6b35, #ffcc02);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .halloween-card {
+            background: linear-gradient(135deg, rgba(139, 79, 155, 0.1), rgba(45, 27, 61, 0.2));
+            border: 1px solid rgba(139, 79, 155, 0.3);
+        }
+        
+        .achievement-badge {
+            background: linear-gradient(135deg, #ff6b35, #ffcc02);
+            color: #1a0b2e;
+            font-weight: bold;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+        }
+    </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full halloween-bg text-white font-sans"><!-- Navigation Header -->
+  <header class="glass-effect sticky top-0 z-50">
+   <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-18">
+     <div class="flex items-center cursor-pointer" onclick="showSection('home')">
+      <div class="w-12 h-12 corn-gradient rounded-xl flex items-center justify-center shadow-lg"><span class="text-white font-bold text-xl minecraft-font">🌽</span>
+      </div>
+      <div class="ml-4"><span id="nav-server-name" class="text-2xl font-bold minecraft-font corn-text">CornMiner.top</span>
+       <p class="text-xs text-gray-300">Máy chủ Minecraft Việt Nam</p>
+      </div>
+     </div>
+     <div class="hidden md:block">
+      <div class="ml-10 flex items-baseline space-x-8"><button onclick="showSection('home')" class="nav-link px-4 py-2 text-sm font-semibold text-gray-300 hover:text-white">Trang chủ</button> <button onclick="showSection('map')" class="nav-link px-4 py-2 text-sm font-semibold text-gray-300 hover:text-white">Bản đồ</button> <button onclick="showSection('leaderboard')" class="nav-link px-4 py-2 text-sm font-semibold text-gray-300 hover:text-white">Xếp hạng</button> <button onclick="showSection('news')" class="nav-link px-4 py-2 text-sm font-semibold text-gray-300 hover:text-white">Tin tức</button> <button onclick="showSection('guide')" class="nav-link px-4 py-2 text-sm font-semibold text-gray-300 hover:text-white">Hướng dẫn</button>
+      </div>
+     </div>
+     <div class="hidden md:flex items-center space-x-4">
+      <div class="server-status status-online">
+       <div class="status-dot"></div><span>Đang hoạt động</span>
+      </div><button onclick="copyServerIP()" class="corn-gradient text-white px-6 py-3 rounded-xl font-bold hover:shadow-lg transition-all pulse-glow"> Tham gia ngay </button>
+     </div><!-- Mobile menu button -->
+     <div class="md:hidden"><button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white focus:outline-none">
+       <svg class="h-6 w-6" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+    </div><!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden">
+     <div class="px-2 pt-2 pb-3 space-y-1 bg-black bg-opacity-60 rounded-xl mt-2"><button onclick="showSection('home')" class="block px-4 py-3 text-base font-medium text-gray-300 hover:text-white w-full text-left">Trang chủ</button> <button onclick="showSection('map')" class="block px-4 py-3 text-base font-medium text-gray-300 hover:text-white w-full text-left">Bản đồ</button> <button onclick="showSection('leaderboard')" class="block px-4 py-3 text-base font-medium text-gray-300 hover:text-white w-full text-left">Xếp hạng</button> <button onclick="showSection('news')" class="block px-4 py-3 text-base font-medium text-gray-300 hover:text-white w-full text-left">Tin tức</button> <button onclick="showSection('guide')" class="block px-4 py-3 text-base font-medium text-gray-300 hover:text-white w-full text-left">Hướng dẫn</button> <button onclick="copyServerIP()" class="block w-full mt-3 corn-gradient text-white px-6 py-3 rounded-xl font-bold">Tham gia ngay</button>
+     </div>
+    </div>
+   </nav>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"><!-- Home Section -->
+   <section id="home-section" class="fade-in"><!-- Hero Section -->
+    <div class="glass-effect rounded-3xl p-10 mb-10 relative overflow-hidden">
+     <div class="absolute inset-0 corn-gradient opacity-10"></div>
+     <div class="relative z-10">
+      <div class="text-center mb-10">
+       <div class="floating-icon text-8xl mb-6">
+        🌽
+       </div>
+       <h1 id="hero-title" class="text-6xl md:text-7xl font-bold minecraft-font mb-6 corn-text">Chào mừng đến với CornMiner.top</h1>
+       <p id="hero-description" class="text-2xl text-gray-200 mb-10 max-w-4xl mx-auto leading-relaxed">Thế giới sinh tồn đầy thử thách và sáng tạo! Tại đây, bạn có thể khám phá thông tin về máy chủ, hướng dẫn người chơi mới, xem hình ảnh và công trình nổi bật trong server.</p>
+       <div class="flex flex-col sm:flex-row gap-6 justify-center items-center"><button onclick="copyServerIP()" class="corn-gradient text-white px-10 py-5 rounded-xl font-bold text-xl hover:shadow-2xl transition-all pulse-glow"> 🎮 Tham gia ngay - <span id="server-ip-display">cornminer.top</span> </button> <button onclick="openDiscord()" class="glass-effect text-white px-10 py-5 rounded-xl font-bold text-xl hover:bg-white/20 transition-all"> 💬 Discord CornMiner </button>
+       </div>
+       <p class="text-lg text-orange-300 mt-6 font-semibold">👉 Tham gia ngay để cùng bạn bè xây dựng, chiến đấu và phiêu lưu trong thế giới CornMiner!</p>
+      </div>
+     </div>
+    </div><!-- Server Stats -->
+    <div class="stats-grid mb-12">
+     <div class="glass-effect rounded-2xl p-8 card-hover">
+      <div class="flex items-center justify-between">
+       <div>
+        <p class="text-gray-400 text-sm font-semibold">Người chơi online</p>
+        <p class="text-4xl font-bold corn-text">156</p>
+       </div>
+       <div class="text-5xl floating-icon">
+        👥
+       </div>
+      </div>
+     </div>
+     <div class="glass-effect rounded-2xl p-8 card-hover">
+      <div class="flex items-center justify-between">
+       <div>
+        <p class="text-gray-400 text-sm font-semibold">Tổng người chơi</p>
+        <p class="text-4xl font-bold text-purple-400">8,247</p>
+       </div>
+       <div class="text-5xl floating-icon">
+        🏆
+       </div>
+      </div>
+     </div>
+     <div class="glass-effect rounded-2xl p-8 card-hover">
+      <div class="flex items-center justify-between">
+       <div>
+        <p class="text-gray-400 text-sm font-semibold">Thời gian hoạt động</p>
+        <p class="text-4xl font-bold text-green-400">99.8%</p>
+       </div>
+       <div class="text-5xl floating-icon">
+        ⚡
+       </div>
+      </div>
+     </div>
+     <div class="glass-effect rounded-2xl p-8 card-hover">
+      <div class="flex items-center justify-between">
+       <div>
+        <p class="text-gray-400 text-sm font-semibold">Phiên bản</p>
+        <p class="text-4xl font-bold text-orange-400">1.20.4</p>
+       </div>
+       <div class="text-5xl floating-icon">
+        🔧
+       </div>
+      </div>
+     </div>
+    </div><!-- Features Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+     <div class="halloween-card rounded-2xl p-8 card-hover">
+      <div class="text-center">
+       <div class="text-7xl mb-6 floating-icon">
+        🏰
+       </div>
+       <h3 class="text-2xl font-bold mb-4 minecraft-font corn-text">Xây dựng sáng tạo</h3>
+       <p class="text-gray-300 leading-relaxed">Thể hiện sự sáng tạo với những công trình khổng lồ và kiến trúc tuyệt vời trong khu vực sáng tạo riêng biệt.</p>
+      </div>
+     </div>
+     <div class="halloween-card rounded-2xl p-8 card-hover">
+      <div class="text-center">
+       <div class="text-7xl mb-6 floating-icon">
+        ⚔️
+       </div>
+       <h3 class="text-2xl font-bold mb-4 minecraft-font corn-text">Chiến đấu PvP</h3>
+       <p class="text-gray-300 leading-relaxed">Thử thách kỹ năng trong các trận chiến PvP căng thẳng, giải đấu và chiến tranh phe phái với vũ khí tùy chỉnh.</p>
+      </div>
+     </div>
+     <div class="halloween-card rounded-2xl p-8 card-hover">
+      <div class="text-center">
+       <div class="text-7xl mb-6 floating-icon">
+        💰
+       </div>
+       <h3 class="text-2xl font-bold mb-4 minecraft-font corn-text">Hệ thống kinh tế</h3>
+       <p class="text-gray-300 leading-relaxed">Xây dựng tài sản thông qua giao dịch, cửa hàng và doanh nghiệp trong nền kinh tế do người chơi điều khiển.</p>
+      </div>
+     </div>
+    </div><!-- Screenshot Gallery -->
+    <div class="glass-effect rounded-2xl p-8 mb-10">
+     <h2 class="text-3xl font-bold minecraft-font mb-8 text-center corn-text">Thư viện hình ảnh máy chủ</h2>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="gallery-item">
+       <div class="h-56 bg-gradient-to-br from-orange-600 to-red-600 rounded-2xl flex items-center justify-center"><span class="text-6xl">🏰</span>
+       </div>
+       <div class="gallery-overlay">
+        <div class="text-white">
+         <h4 class="font-bold text-lg">Lâu đài Halloween</h4>
+         <p class="text-sm opacity-90">Người chơi: MasterBuilder_VN</p>
+        </div>
+       </div>
+      </div>
+      <div class="gallery-item">
+       <div class="h-56 bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl flex items-center justify-center"><span class="text-6xl">🌽</span>
+       </div>
+       <div class="gallery-overlay">
+        <div class="text-white">
+         <h4 class="font-bold text-lg">Nông trại Corn khổng lồ</h4>
+         <p class="text-sm opacity-90">Dự án cộng đồng</p>
+        </div>
+       </div>
+      </div>
+      <div class="gallery-item">
+       <div class="h-56 bg-gradient-to-br from-yellow-600 to-orange-600 rounded-2xl flex items-center justify-center"><span class="text-6xl">🏘️</span>
+       </div>
+       <div class="gallery-overlay">
+        <div class="text-white">
+         <h4 class="font-bold text-lg">Khu thương mại</h4>
+         <p class="text-sm opacity-90">Trung tâm kinh tế</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Map Section -->
+   <section id="map-section" class="section-hidden fade-in">
+    <div class="mb-10">
+     <h1 class="text-4xl font-bold minecraft-font mb-4 corn-text">Bản đồ thế giới CornMiner</h1>
+     <p class="text-xl text-gray-300">Xem bản đồ thế giới CornMiner trực tiếp! Quan sát khu vực, nhà, công trình và vị trí người chơi đang online – tất cả được cập nhật theo thời gian thực nhờ Dynmap.</p>
+    </div>
+    <div class="glass-effect rounded-2xl p-8 mb-10">
+     <div class="map-container">
+      <div class="map-placeholder">
+       <div class="text-8xl mb-6 floating-icon">
+        🗺️
+       </div>
+       <h3 class="text-2xl font-bold mb-4 corn-text">Bản đồ tương tác thế giới</h3>
+       <p class="text-gray-400 mb-6 text-lg">Tích hợp Dynmap sẽ được nhúng tại đây</p>
+       <div class="text-base text-gray-400 space-y-2">
+        <p>🔎 Phóng to, thu nhỏ, và khám phá toàn bộ bản đồ ngay trên trình duyệt</p>
+        <p>👥 Xem vị trí người chơi theo thời gian thực</p>
+        <p>🏗️ Khám phá các công trình và địa danh nổi bật</p>
+        <p>🌍 Điều hướng đến các chiều không gian khác nhau</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Map Controls -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+     <div class="halloween-card rounded-2xl p-8 card-hover">
+      <h3 class="text-xl font-bold mb-6 minecraft-font corn-text">🌍 Thế giới chính</h3>
+      <p class="text-gray-300 mb-6 leading-relaxed">Thế giới sinh tồn chính nơi hầu hết người chơi xây dựng và khám phá.</p><button class="w-full corn-gradient text-white py-3 px-6 rounded-xl font-bold hover:shadow-lg transition-all"> Xem thế giới chính </button>
+     </div>
+     <div class="halloween-card rounded-2xl p-8 card-hover">
+      <h3 class="text-xl font-bold mb-6 minecraft-font corn-text">🔥 Nether</h3>
+      <p class="text-gray-300 mb-6 leading-relaxed">Chiều không gian nguy hiểm đầy tài nguyên độc đáo và thử thách khó khăn.</p><button class="w-full bg-red-600 text-white py-3 px-6 rounded-xl font-bold hover:bg-red-700 transition-colors"> Xem Nether </button>
+     </div>
+     <div class="halloween-card rounded-2xl p-8 card-hover">
+      <h3 class="text-xl font-bold mb-6 minecraft-font corn-text">🌟 The End</h3>
+      <p class="text-gray-300 mb-6 leading-relaxed">Nơi ở của Ender Dragon và những thành phố End bí ẩn.</p><button class="w-full bg-purple-600 text-white py-3 px-6 rounded-xl font-bold hover:bg-purple-700 transition-colors"> Xem The End </button>
+     </div>
+    </div>
+   </section><!-- Leaderboards Section -->
+   <section id="leaderboard-section" class="section-hidden fade-in">
+    <div class="mb-10">
+     <h1 class="text-4xl font-bold minecraft-font mb-4 corn-text">Bảng xếp hạng máy chủ</h1>
+     <p class="text-xl text-gray-300">Cạnh tranh cùng bạn bè và trở thành người đứng đầu CornMiner.top! Bảng xếp hạng được cập nhật thường xuyên.</p>
+    </div><!-- Leaderboard Categories -->
+    <div class="mb-10">
+     <div class="flex flex-wrap gap-4"><button onclick="showLeaderboard('playtime')" class="corn-gradient text-white px-6 py-3 rounded-xl font-bold hover:shadow-lg transition-all"> ⏱️ Top thời gian chơi </button> <button onclick="showLeaderboard('kills')" class="glass-effect text-white px-6 py-3 rounded-xl hover:bg-white/20 transition-colors font-semibold"> 🗡️ Top tiêu diệt </button> <button onclick="showLeaderboard('money')" class="glass-effect text-white px-6 py-3 rounded-xl hover:bg-white/20 transition-colors font-semibold"> 💰 Top tài sản </button> <button onclick="showLeaderboard('achievements')" class="glass-effect text-white px-6 py-3 rounded-xl hover:bg-white/20 transition-colors font-semibold"> 🧱 Top thành tựu </button>
+     </div>
+    </div><!-- Leaderboard Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10"><!-- Main Leaderboard -->
+     <div class="glass-effect rounded-2xl p-8">
+      <h2 id="leaderboard-title" class="text-2xl font-bold minecraft-font mb-8 corn-text">⏱️ Top thời gian chơi</h2>
+      <div id="leaderboard-content" class="space-y-5">
+       <div class="leaderboard-item rank-1 rounded-xl p-6">
+        <div class="flex items-center justify-between">
+         <div class="flex items-center"><span class="text-3xl mr-4">🥇</span>
+          <div>
+           <p class="font-bold text-lg">CornKing_VN</p>
+           <p class="text-sm text-gray-400">Cấp 92 • Huyền thoại</p>
+          </div>
+         </div>
+         <div class="text-right">
+          <p class="font-bold text-yellow-400 text-lg">1,847 giờ</p>
+          <p class="text-sm text-gray-400">Từ 2022</p>
+         </div>
+        </div>
+       </div>
+       <div class="leaderboard-item rank-2 rounded-xl p-6">
+        <div class="flex items-center justify-between">
+         <div class="flex items-center"><span class="text-3xl mr-4">🥈</span>
+          <div>
+           <p class="font-bold text-lg">BuilderPro</p>
+           <p class="text-sm text-gray-400">Cấp 78 • Kiến trúc sư</p>
+          </div>
+         </div>
+         <div class="text-right">
+          <p class="font-bold text-gray-300 text-lg">1,456 giờ</p>
+          <p class="text-sm text-gray-400">Từ 2022</p>
+         </div>
+        </div>
+       </div>
+       <div class="leaderboard-item rank-3 rounded-xl p-6">
+        <div class="flex items-center justify-between">
+         <div class="flex items-center"><span class="text-3xl mr-4">🥉</span>
+          <div>
+           <p class="font-bold text-lg">RedstoneVN</p>
+           <p class="text-sm text-gray-400">Cấp 69 • Kỹ sư</p>
+          </div>
+         </div>
+         <div class="text-right">
+          <p class="font-bold text-orange-400 text-lg">1,223 giờ</p>
+          <p class="text-sm text-gray-400">Từ 2023</p>
+         </div>
+        </div>
+       </div>
+       <div class="leaderboard-item rank-other rounded-xl p-6">
+        <div class="flex items-center justify-between">
+         <div class="flex items-center"><span class="text-xl mr-4 text-gray-400 font-bold">4</span>
+          <div>
+           <p class="font-bold text-lg">CraftMaster</p>
+           <p class="text-sm text-gray-400">Cấp 61 • Thợ thủ công</p>
+          </div>
+         </div>
+         <div class="text-right">
+          <p class="font-bold corn-text text-lg">954 giờ</p>
+          <p class="text-sm text-gray-400">Từ 2023</p>
+         </div>
+        </div>
+       </div>
+       <div class="leaderboard-item rank-other rounded-xl p-6">
+        <div class="flex items-center justify-between">
+         <div class="flex items-center"><span class="text-xl mr-4 text-gray-400 font-bold">5</span>
+          <div>
+           <p class="font-bold text-lg">PvPWarrior</p>
+           <p class="text-sm text-gray-400">Cấp 55 • Chiến binh</p>
+          </div>
+         </div>
+         <div class="text-right">
+          <p class="font-bold corn-text text-lg">832 giờ</p>
+          <p class="text-sm text-gray-400">Từ 2023</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Statistics Panel -->
+     <div class="space-y-8">
+      <div class="halloween-card rounded-2xl p-8">
+       <h3 class="text-xl font-bold minecraft-font mb-6 corn-text">📊 Thống kê máy chủ</h3>
+       <div class="space-y-5">
+        <div class="flex justify-between items-center"><span class="text-gray-400 font-semibold">Tổng khối đã đặt:</span> <span class="font-bold corn-text text-lg">23,847,291</span>
+        </div>
+        <div class="flex justify-between items-center"><span class="text-gray-400 font-semibold">Tổng số lần chết:</span> <span class="font-bold text-red-400 text-lg">456,789</span>
+        </div>
+        <div class="flex justify-between items-center"><span class="text-gray-400 font-semibold">Quái vật đã tiêu diệt:</span> <span class="font-bold text-orange-400 text-lg">1,847,293</span>
+        </div>
+        <div class="flex justify-between items-center"><span class="text-gray-400 font-semibold">Vật phẩm đã chế tạo:</span> <span class="font-bold text-blue-400 text-lg">8,923,847</span>
+        </div>
+       </div>
+      </div>
+      <div class="halloween-card rounded-2xl p-8">
+       <h3 class="text-xl font-bold minecraft-font mb-6 corn-text">🏆 Thành tựu gần đây</h3>
+       <div class="space-y-4">
+        <div class="flex items-center"><span class="text-3xl mr-4">🎯</span>
+         <div>
+          <p class="font-bold">CornKing_VN</p>
+          <p class="text-sm text-gray-400">Đánh bại Ender Dragon</p>
+         </div>
+         <div class="achievement-badge ml-auto">
+          Mới
+         </div>
+        </div>
+        <div class="flex items-center"><span class="text-3xl mr-4">💎</span>
+         <div>
+          <p class="font-bold">MinerExpert</p>
+          <p class="text-sm text-gray-400">Tìm được 1000 kim cương</p>
+         </div>
+         <div class="achievement-badge ml-auto">
+          Hiếm
+         </div>
+        </div>
+        <div class="flex items-center"><span class="text-3xl mr-4">🏰</span>
+         <div>
+          <p class="font-bold">BuilderPro</p>
+          <p class="text-sm text-gray-400">Xây dựng siêu công trình</p>
+         </div>
+         <div class="achievement-badge ml-auto">
+          Epic
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- News & Updates Section -->
+   <section id="news-section" class="section-hidden fade-in">
+    <div class="mb-10">
+     <h1 class="text-4xl font-bold minecraft-font mb-4 corn-text">Tin tức &amp; Cập nhật</h1>
+     <p class="text-xl text-gray-300">Luôn cập nhật những thay đổi mới nhất trong CornMiner.top! Các bản cập nhật, chỉnh sửa và sự kiện đặc biệt.</p>
+    </div><!-- Featured Update -->
+    <div class="glass-effect rounded-2xl p-10 mb-10 card-hover">
+     <div class="flex items-start justify-between mb-6">
+      <div><span class="corn-gradient text-white px-4 py-2 rounded-full text-sm font-bold">SỰ KIỆN NỔI BẬT</span>
+       <h2 class="text-3xl font-bold minecraft-font mt-4 corn-text">Lễ hội Halloween CornMiner 2024</h2>
+       <p class="text-gray-400 text-base mt-2">15 tháng 10, 2024 • Phiên bản 1.20.4</p>
+      </div>
+      <div class="text-6xl floating-icon">
+       🎃
+      </div>
+     </div>
+     <p class="text-gray-300 mb-6 text-lg leading-relaxed">Tham gia lễ hội Halloween lớn nhất từ trước đến nay! Khám phá Vương quốc Ma quái mới, tham gia các trận chiến với quái vật Halloween, xây dựng những tác phẩm kinh dị và nhận những phần thưởng độc quyền theo chủ đề Halloween. Sự kiện kéo dài đến 15 tháng 11 với các thử thách hàng ngày!</p>
+     <div class="flex flex-wrap gap-3"><span class="bg-orange-500/20 text-orange-300 px-3 py-2 rounded-xl text-sm font-semibold">Khu vực mới</span> <span class="bg-purple-500/20 text-purple-300 px-3 py-2 rounded-xl text-sm font-semibold">Vật phẩm đặc biệt</span> <span class="bg-red-500/20 text-red-300 px-3 py-2 rounded-xl text-sm font-semibold">Có thời hạn</span>
+     </div>
+    </div><!-- News Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+     <div class="news-card rounded-2xl p-8 card-hover">
+      <div class="flex items-start justify-between mb-6">
+       <div>
+        <h3 class="text-xl font-bold minecraft-font corn-text">Cân bằng hệ thống kinh tế</h3>
+        <p class="text-gray-400 text-sm mt-2">10 tháng 10, 2024 • Bản vá 1.20.3b</p>
+       </div>
+       <div class="text-3xl">
+        💰
+       </div>
+      </div>
+      <p class="text-gray-300 text-base mb-6 leading-relaxed">Chúng tôi đã điều chỉnh giá cả cửa hàng và cơ chế giao dịch để tạo ra một nền kinh tế cân bằng hơn. Giá kim cương đã giảm 15% và thêm nhiều cơ hội giao dịch mới.</p>
+      <div class="flex justify-between items-center">
+       <div class="flex gap-2"><span class="bg-orange-500/20 text-orange-300 px-2 py-1 rounded text-xs font-semibold">Kinh tế</span> <span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs font-semibold">Cân bằng</span>
+       </div><button class="corn-text hover:text-orange-300 text-sm font-semibold">Đọc thêm →</button>
+      </div>
+     </div>
+     <div class="news-card rounded-2xl p-8 card-hover">
+      <div class="flex items-start justify-between mb-6">
+       <div>
+        <h3 class="text-xl font-bold minecraft-font corn-text">Đấu trường PvP mới</h3>
+        <p class="text-gray-400 text-sm mt-2">8 tháng 10, 2024 • Cập nhật nội dung</p>
+       </div>
+       <div class="text-3xl">
+        ⚔️
+       </div>
+      </div>
+      <p class="text-gray-300 text-base mb-6 leading-relaxed">Đấu trường Colosseum đã mở cửa cho các trận chiến PvP hoành tráng! Có nhiều chế độ game bao gồm đấu tay đôi 1v1, chiến đấu đội nhóm và thi đấu vua của ngọn đồi.</p>
+      <div class="flex justify-between items-center">
+       <div class="flex gap-2"><span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-xs font-semibold">PvP</span> <span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-xs font-semibold">Đấu trường</span>
+       </div><button class="corn-text hover:text-orange-300 text-sm font-semibold">Đọc thêm →</button>
+      </div>
+     </div>
+     <div class="news-card rounded-2xl p-8 card-hover">
+      <div class="flex items-start justify-between mb-6">
+       <div>
+        <h3 class="text-xl font-bold minecraft-font corn-text">Phù phép tùy chỉnh mới</h3>
+        <p class="text-gray-400 text-sm mt-2">5 tháng 10, 2024 • Cập nhật tính năng</p>
+       </div>
+       <div class="text-3xl">
+        ✨
+       </div>
+      </div>
+      <p class="text-gray-300 text-base mb-6 leading-relaxed">Khám phá 15 phù phép tùy chỉnh mới bao gồm Telekinesis, Auto-Smelt và Lightning Strike. Tìm sách phù phép trong kho báu dungeon hoặc giao dịch với NPC Enchanter mới.</p>
+      <div class="flex justify-between items-center">
+       <div class="flex gap-2"><span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-xs font-semibold">Phù phép</span> <span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs font-semibold">Tùy chỉnh</span>
+       </div><button class="corn-text hover:text-orange-300 text-sm font-semibold">Đọc thêm →</button>
+      </div>
+     </div>
+     <div class="news-card rounded-2xl p-8 card-hover">
+      <div class="flex items-start justify-between mb-6">
+       <div>
+        <h3 class="text-xl font-bold minecraft-font corn-text">Tăng hiệu suất máy chủ</h3>
+        <p class="text-gray-400 text-sm mt-2">1 tháng 10, 2024 • Cập nhật kỹ thuật</p>
+       </div>
+       <div class="text-3xl">
+        ⚡
+       </div>
+      </div>
+      <p class="text-gray-300 text-base mb-6 leading-relaxed">Các tối ưu hóa máy chủ lớn đã được triển khai, giảm lag 45% và cải thiện tốc độ tải chunk. Tận hưởng gameplay mượt mà hơn và khám phá thế giới nhanh hơn!</p>
+      <div class="flex justify-between items-center">
+       <div class="flex gap-2"><span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs font-semibold">Hiệu suất</span> <span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs font-semibold">Tối ưu hóa</span>
+       </div><button class="corn-text hover:text-orange-300 text-sm font-semibold">Đọc thêm →</button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Guide Section -->
+   <section id="guide-section" class="section-hidden fade-in">
+    <div class="mb-10">
+     <h1 class="text-4xl font-bold minecraft-font mb-4 corn-text">Hướng dẫn người chơi</h1>
+     <p class="text-xl text-gray-300">Mọi thứ bạn cần biết để bắt đầu và làm chủ máy chủ CornMiner của chúng tôi</p>
+    </div><!-- Quick Start Guide -->
+    <div class="glass-effect rounded-2xl p-10 mb-10">
+     <h2 class="text-3xl font-bold minecraft-font mb-8 corn-text">🚀 Hướng dẫn bắt đầu nhanh</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div>
+       <h3 class="text-xl font-bold mb-6 corn-text">Bắt đầu chơi</h3>
+       <div class="space-y-4">
+        <div class="flex items-start"><span class="corn-gradient text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4 mt-1">1</span>
+         <div>
+          <p class="font-bold text-lg">Tham gia máy chủ</p>
+          <p class="text-gray-400">Sử dụng IP: <span id="guide-server-ip" class="corn-text font-semibold">cornminer.top</span></p>
+         </div>
+        </div>
+        <div class="flex items-start"><span class="corn-gradient text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4 mt-1">2</span>
+         <div>
+          <p class="font-bold text-lg">Đọc luật chơi</p>
+          <p class="text-gray-400">Gõ <code class="bg-gray-800 px-2 py-1 rounded text-orange-300">/rules</code> trong chat</p>
+         </div>
+        </div>
+        <div class="flex items-start"><span class="corn-gradient text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4 mt-1">3</span>
+         <div>
+          <p class="font-bold text-lg">Bảo vệ đất đai</p>
+          <p class="text-gray-400">Sử dụng <code class="bg-gray-800 px-2 py-1 rounded text-orange-300">/claim</code> để bảo vệ công trình</p>
+         </div>
+        </div>
+        <div class="flex items-start"><span class="corn-gradient text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4 mt-1">4</span>
+         <div>
+          <p class="font-bold text-lg">Bắt đầu xây dựng</p>
+          <p class="text-gray-400">Tìm một vị trí đẹp và tạo căn cứ đầu tiên của bạn</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold mb-6 corn-text">Lệnh cần thiết</h3>
+       <div class="space-y-3">
+        <div class="bg-gray-800 rounded-xl p-4"><code class="text-orange-400 font-bold">/spawn</code> <span class="text-gray-400 ml-3">- Quay về điểm spawn</span>
+        </div>
+        <div class="bg-gray-800 rounded-xl p-4"><code class="text-orange-400 font-bold">/home set [tên]</code> <span class="text-gray-400 ml-3">- Đặt vị trí nhà</span>
+        </div>
+        <div class="bg-gray-800 rounded-xl p-4"><code class="text-orange-400 font-bold">/tpa [người chơi]</code> <span class="text-gray-400 ml-3">- Yêu cầu dịch chuyển đến người chơi</span>
+        </div>
+        <div class="bg-gray-800 rounded-xl p-4"><code class="text-orange-400 font-bold">/shop</code> <span class="text-gray-400 ml-3">- Mở cửa hàng máy chủ</span>
+        </div>
+        <div class="bg-gray-800 rounded-xl p-4"><code class="text-orange-400 font-bold">/balance</code> <span class="text-gray-400 ml-3">- Kiểm tra số tiền của bạn</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Guide Categories -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+     <div class="halloween-card rounded-2xl p-8 card-hover">
+      <div class="text-center">
+       <div class="text-5xl mb-6 floating-icon">
+        🏠
+       </div>
+       <h3 class="text-xl font-bold minecraft-font mb-4 corn-text">Xây dựng &amp; Bảo vệ</h3>
+       <p class="text-gray-300 text-base mb-6 leading-relaxed">Học cách bảo vệ công trình và tạo ra những cấu trúc tuyệt vời</p><button class="w-full corn-gradient text-white py-3 px-6 rounded-xl font-bold hover:shadow-lg transition-all"> Đọc hướng dẫn </button>
+      </div>
+     </div>
+     <div class="halloween-card rounded-2xl p-8 card-hover">
+      <div class="text-center">
+       <div class="text-5xl mb-6 floating-icon">
+        💰
+       </div>
+       <h3 class="text-xl font-bold minecraft-font mb-4 corn-text">Hệ thống kinh tế</h3>
+       <p class="text-gray-300 text-base mb-6 leading-relaxed">Làm chủ giao dịch, cửa hàng và chiến lược kiếm tiền</p><button class="w-full bg-green-600 text-white py-3 px-6 rounded-xl font-bold hover:bg-green-700 transition-colors"> Đọc hướng dẫn </button>
+      </div>
+     </div>
+     <div class="halloween-card rounded-2xl p-8 card-hover">
+      <div class="text-center">
+       <div class="text-5xl mb-6 floating-icon">
+        ⚔️
+       </div>
+       <h3 class="text-xl font-bold minecraft-font mb-4 corn-text">PvP &amp; Chiến đấu</h3>
+       <p class="text-gray-300 text-base mb-6 leading-relaxed">Trở thành chiến binh bậc thầy với mẹo và chiến thuật chiến đấu</p><button class="w-full bg-red-600 text-white py-3 px-6 rounded-xl font-bold hover:bg-red-700 transition-colors"> Đọc hướng dẫn </button>
+      </div>
+     </div>
+     <div class="halloween-card rounded-2xl p-8 card-hover">
+      <div class="text-center">
+       <div class="text-5xl mb-6 floating-icon">
+        🎭
+       </div>
+       <h3 class="text-xl font-bold minecraft-font mb-4 corn-text">Sự kiện &amp; Minigame</h3>
+       <p class="text-gray-300 text-base mb-6 leading-relaxed">Tham gia các sự kiện máy chủ và minigame cạnh tranh</p><button class="w-full bg-purple-600 text-white py-3 px-6 rounded-xl font-bold hover:bg-purple-700 transition-colors"> Đọc hướng dẫn </button>
+      </div>
+     </div>
+     <div class="halloween-card rounded-2xl p-8 card-hover">
+      <div class="text-center">
+       <div class="text-5xl mb-6 floating-icon">
+        🔧
+       </div>
+       <h3 class="text-xl font-bold minecraft-font mb-4 corn-text">Tính năng tùy chỉnh</h3>
+       <p class="text-gray-300 text-base mb-6 leading-relaxed">Khám phá các plugin độc đáo và cơ chế tùy chỉnh của máy chủ</p><button class="w-full bg-orange-600 text-white py-3 px-6 rounded-xl font-bold hover:bg-orange-700 transition-colors"> Đọc hướng dẫn </button>
+      </div>
+     </div>
+     <div class="halloween-card rounded-2xl p-8 card-hover">
+      <div class="text-center">
+       <div class="text-5xl mb-6 floating-icon">
+        📋
+       </div>
+       <h3 class="text-xl font-bold minecraft-font mb-4 corn-text">Luật &amp; Hướng dẫn</h3>
+       <p class="text-gray-300 text-base mb-6 leading-relaxed">Luật máy chủ quan trọng và hướng dẫn cộng đồng</p><button class="w-full bg-gray-600 text-white py-3 px-6 rounded-xl font-bold hover:bg-gray-700 transition-colors"> Đọc hướng dẫn </button>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main><!-- Success Message -->
+  <div id="success-message" class="fixed bottom-6 right-6 corn-gradient text-white px-8 py-4 rounded-xl shadow-2xl section-hidden">
+   <div class="flex items-center"><span class="mr-3 text-xl">✓</span> <span id="success-text" class="font-bold">Thành công!</span>
+   </div>
+  </div>
+  <script>
+        // Configuration object
+        const defaultConfig = {
+            server_name: "CornMiner.top",
+            server_ip: "cornminer.top",
+            discord_link: "https://discord.gg/cornminer",
+            welcome_title: "Chào mừng đến với CornMiner.top",
+            welcome_description: "Thế giới sinh tồn đầy thử thách và sáng tạo! Tại đây, bạn có thể khám phá thông tin về máy chủ, hướng dẫn người chơi mới, xem hình ảnh và công trình nổi bật trong server."
+        };
+
+        let currentSection = 'home';
+
+        // Element SDK initialization
+        async function onConfigChange(config) {
+            const serverName = config.server_name || defaultConfig.server_name;
+            const serverIP = config.server_ip || defaultConfig.server_ip;
+            const welcomeTitle = config.welcome_title || defaultConfig.welcome_title;
+            const welcomeDescription = config.welcome_description || defaultConfig.welcome_description;
+
+            // Update navigation
+            const navServerName = document.getElementById('nav-server-name');
+            if (navServerName) navServerName.textContent = serverName;
+
+            // Update hero section
+            const heroTitle = document.getElementById('hero-title');
+            if (heroTitle) heroTitle.textContent = welcomeTitle;
+
+            const heroDescription = document.getElementById('hero-description');
+            if (heroDescription) heroDescription.textContent = welcomeDescription;
+
+            // Update server IP displays
+            const serverIPDisplay = document.getElementById('server-ip-display');
+            if (serverIPDisplay) serverIPDisplay.textContent = serverIP;
+
+            const guideServerIP = document.getElementById('guide-server-ip');
+            if (guideServerIP) guideServerIP.textContent = serverIP;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.primary_color || "#ff6b35",
+                        set: (value) => {
+                            config.primary_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || "#ffcc02",
+                        set: (value) => {
+                            config.secondary_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.background_color || "#1a0b2e",
+                        set: (value) => {
+                            config.background_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || "Courier New",
+                    set: (value) => {
+                        config.font_family = value;
+                        if (window.elementSdk) {
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || 16,
+                    set: (value) => {
+                        config.font_size = value;
+                        if (window.elementSdk) {
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["server_name", config.server_name || defaultConfig.server_name],
+                ["server_ip", config.server_ip || defaultConfig.server_ip],
+                ["discord_link", config.discord_link || defaultConfig.discord_link],
+                ["welcome_title", config.welcome_title || defaultConfig.welcome_title],
+                ["welcome_description", config.welcome_description || defaultConfig.welcome_description]
+            ]);
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = ['home', 'map', 'leaderboard', 'news', 'guide'];
+            sections.forEach(section => {
+                const element = document.getElementById(section + '-section');
+                if (element) {
+                    element.classList.add('section-hidden');
+                }
+            });
+
+            // Show target section
+            const targetSection = document.getElementById(sectionName + '-section');
+            if (targetSection) {
+                targetSection.classList.remove('section-hidden');
+                targetSection.classList.add('fade-in');
+                currentSection = sectionName;
+            }
+
+            // Close mobile menu
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('hidden');
+            }
+        }
+
+        function copyServerIP() {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const serverIP = config.server_ip || defaultConfig.server_ip;
+            
+            navigator.clipboard.writeText(serverIP).then(() => {
+                showSuccessMessage(`Đã sao chép IP: ${serverIP}`);
+            }).catch(() => {
+                showSuccessMessage(`IP máy chủ: ${serverIP}`);
+            });
+        }
+
+        function openDiscord() {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const discordLink = config.discord_link || defaultConfig.discord_link;
+            window.open(discordLink, '_blank', 'noopener,noreferrer');
+        }
+
+        function showLeaderboard(category) {
+            const title = document.getElementById('leaderboard-title');
+            const buttons = document.querySelectorAll('#leaderboard-section button');
+            
+            // Reset button styles
+            buttons.forEach(btn => {
+                if (btn.onclick && btn.onclick.toString().includes('showLeaderboard')) {
+                    btn.className = 'glass-effect text-white px-6 py-3 rounded-xl hover:bg-white/20 transition-colors font-semibold';
+                }
+            });
+            
+            // Highlight active button
+            event.target.className = 'corn-gradient text-white px-6 py-3 rounded-xl font-bold hover:shadow-lg transition-all';
+            
+            // Update title based on category
+            const titles = {
+                'playtime': '⏱️ Top thời gian chơi',
+                'kills': '🗡️ Top tiêu diệt',
+                'money': '💰 Top tài sản',
+                'achievements': '🧱 Top thành tựu'
+            };
+            
+            if (title) {
+                title.textContent = titles[category] || titles.playtime;
+            }
+        }
+
+        function showSuccessMessage(message) {
+            const successMessage = document.getElementById('success-message');
+            const successText = document.getElementById('success-text');
+            
+            if (successText) successText.textContent = message;
+            if (successMessage) {
+                successMessage.classList.remove('section-hidden');
+                
+                setTimeout(() => {
+                    successMessage.classList.add('section-hidden');
+                }, 4000);
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9961dcb46034fd32',t:'MTc2MTczMjQwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

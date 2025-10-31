@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/assets/icon/logo2bx.png">
+    <title>MZ Hub - Nền Tảng Phát Triển Đa Phương Tiện</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body class="h-full bg-gray-50 font-sans">
+    <!-- Modal Xác Thực -->
+    <div id="auth-modal" class="fixed inset-0 z-50 section-hidden modal-overlay flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full auth-form">
+            <div class="p-8">
+                <div class="text-center mb-8">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <img src="/assets/icon/logo2.png" alt="logo">
+                    </div>
+                    <h2 id="auth-title" class="text-2xl font-bold text-gray-900">Chào Mừng Trở Lại</h2>
+                    <p id="auth-subtitle" class="text-gray-600 mt-2">Đăng nhập vào tài khoản của bạn</p>
+                </div>
+
+                <form id="auth-form" onsubmit="handleAuth(event)">
+                    <div id="register-fields" class="section-hidden">
+                        <div class="mb-4">
+                            <label for="fullName" class="block text-sm font-medium text-gray-700 mb-2">Họ và Tên</label>
+                            <input type="text" id="fullName" name="fullName"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Địa Chỉ Email</label>
+                        <input type="email" id="email" name="email" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Mật Khẩu</label>
+                        <input type="password" id="password" name="password" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-purple-500 to-blue-500 text-white py-3 px-4 rounded-lg font-semibold hover:from-purple-600 hover:to-blue-600 transition-all">
+                        <span id="auth-button-text">Đăng Nhập</span>
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">
+                        <span id="auth-switch-text">Chưa có tài khoản?</span>
+                        <button onclick="toggleAuthMode()"
+                            class="text-purple-600 hover:text-purple-800 font-semibold ml-1"
+                            id="auth-switch-button">Đăng ký</button>
+                    </p>
+                </div>
+
+                <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Điều Hướng -->
+    <header class="bg-white shadow-lg sticky top-0 z-40">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="showSection('home')">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg flex items-center justify-center">
+                            <img src="/assets/icon/logo2.png" alt="logo">
+                        </div>
+                        <span class="ml-3 text-xl font-bold text-gray-900">MZ Hub</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="showSection('home')"
+                            class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-600">Trang
+                            Chủ</button>
+                        <button onclick="showSection('games')"
+                            class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-600">Mini
+                            Game</button>
+                        <button onclick="showSection('courses')"
+                            class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-600">Khóa
+                            Học</button>
+                        <button onclick="showSection('about')"
+                            class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-600">Giới
+                            Thiệu</button>
+                        <button onclick="showSection('contact')"
+                            class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-600">Liên
+                            Hệ</button>
+                        <div id="user-menu" class="section-hidden">
+                            <button onclick="showSection('admin')"
+                                class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-600">Quản
+                                Lý</button>
+                            <button onclick="logout()"
+                                class="nav-link px-3 py-2 rounded-md text-sm font-medium text-red-600 hover:text-red-800">Đăng
+                                Xuất</button>
+                        </div>
+                        <div id="auth-buttons">
+                            <button onclick="openAuthModal('login')"
+                                class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-600">Đăng
+                                Nhập</button>
+                            <button onclick="openAuthModal('register')"
+                                class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Đăng
+                                Ký</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nút menu di động -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-purple-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu di động -->
+            <div id="mobile-menu" class="md:hidden hidden">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
+                    <button onclick="showSection('home')"
+                        class="nav-link block px-3 py-2 text-base font-medium text-gray-700 hover:text-purple-600">Trang
+                        Chủ</button>
+                    <button onclick="showSection('games')"
+                        class="nav-link block px-3 py-2 text-base font-medium text-gray-700 hover:text-purple-600">Mini
+                        Game</button>
+                    <button onclick="showSection('courses')"
+                        class="nav-link block px-3 py-2 text-base font-medium text-gray-700 hover:text-purple-600">Khóa
+                        Học</button>
+                    <button onclick="showSection('about')"
+                        class="nav-link block px-3 py-2 text-base font-medium text-gray-700 hover:text-purple-600">Giới
+                        Thiệu</button>
+                    <button onclick="showSection('contact')"
+                        class="nav-link block px-3 py-2 text-base font-medium text-gray-700 hover:text-purple-600">Liên
+                        Hệ</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Phần Trang Chủ -->
+        <section id="home-section" class="fade-in">
+            <!-- Phần Hero -->
+            <div class="gradient-bg rounded-2xl p-8 mb-8 text-white">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-2/3 mb-6 md:mb-0">
+                        <h1 class="text-4xl md:text-5xl font-bold mb-4">Chào Mừng Bạn Đến Với 
+                            <span class="text-yellow-300">MZ Hub</span></h1>
+                        <p class="text-xl mb-6 opacity-90">Nền tảng phát triển đa phương tiện tối ưu của bạn. Tạo, học
+                            hỏi và chia sẻ các trò chơi tương tác, khóa học và dự án phát triển trong một hệ sinh thái
+                            toàn diện.</p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="showSection('courses')"
+                                class="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">Khám
+                                Phá Khóa Học</button>
+                            <button onclick="showSection('games')"
+                                class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition-colors">Chơi
+                                Game</button>
+                        </div>
+                    </div>
+                    <div class="md:w-1/3 flex justify-center">
+                        <div class="w-48 h-48 bg-white bg-opacity-20 flex items-center justify-center rounded-2xl">
+                            <div class="w-42 h-42 bg-white bg-opacity-30 flex items-center justify-center rounded-lg" >
+                                <img src="/assets/icon/logobx.png" alt="logo" class="w-32 h-32 object-contain">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nội Dung Nổi Bật -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">🎮</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Trò Chơi Tương Tác</h3>
+                        <p class="text-gray-600 mb-4">Khám phá và chơi các mini-game hấp dẫn được xây dựng bằng công
+                            nghệ web hiện đại</p>
+                        <button onclick="showSection('games')"
+                            class="text-blue-600 hover:text-blue-800 font-semibold">Khám Phá Game →</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">📚</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Khóa Học Trực Tuyến</h3>
+                        <p class="text-gray-600 mb-4">Truy cập các hướng dẫn toàn diện và tài liệu giáo dục dành cho lập
+                            trình viên</p>
+                        <button onclick="showSection('courses')"
+                            class="text-green-600 hover:text-green-800 font-semibold">Bắt Đầu Học →</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">💻</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Mã Nguồn</h3>
+                        <p class="text-gray-600 mb-4">Duyệt và đóng góp vào các dự án mã nguồn mở và kho lưu trữ code
+                        </p>
+                        <button onclick="openAuthModal('login')"
+                            class="text-purple-600 hover:text-purple-800 font-semibold">Xem Dự Án →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cập Nhật Mới Nhất -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Cập Nhật Mới Nhất</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                            <span class="text-white text-sm">🎮</span>
+                        </div>
+                        <div class="ml-4 flex-1">
+                            <p class="font-medium text-gray-900">Game giải đố mới "Thử Thách Trí Tuệ" đã được phát hành
+                            </p>
+                            <p class="text-sm text-gray-600">Thách thức logic với trò chơi giải đố mới nhất - 2 giờ
+                                trước</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                        <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                            <span class="text-white text-sm">📚</span>
+                        </div>
+                        <div class="ml-4 flex-1">
+                            <p class="font-medium text-gray-900">Khóa học React nâng cao hiện đã có sẵn</p>
+                            <p class="text-sm text-gray-600">Thành thạo các mẫu React hiện đại và thực hành tốt nhất - 1
+                                ngày trước</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                        <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+                            <span class="text-white text-sm">💻</span>
+                        </div>
+                        <div class="ml-4 flex-1">
+                            <p class="font-medium text-gray-900">Thư viện Component UI v3.0 đã được phát hành</p>
+                            <p class="text-sm text-gray-600">Các component mới và tính năng khả năng truy cập được cải
+                                thiện - 3 ngày trước</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần Trang Quản Lý Admin -->
+        <section id="admin-section" class="section-hidden fade-in">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Trang Quản Lý Admin</h1>
+                <p class="text-gray-600">Quản lý nội dung nền tảng, người dùng và dự án của bạn</p>
+            </div>
+
+            <!-- Thống Kê Admin -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-blue-100 rounded-lg">
+                            <span class="text-2xl">👥</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Tổng Người Dùng</p>
+                            <p class="text-2xl font-bold text-gray-900">1,247</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-green-100 rounded-lg">
+                            <span class="text-2xl">📚</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Khóa Học Hoạt Động</p>
+                            <p class="text-2xl font-bold text-gray-900">24</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-purple-100 rounded-lg">
+                            <span class="text-2xl">🎮</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Game Đã Xuất Bản</p>
+                            <p class="text-2xl font-bold text-gray-900">12</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-orange-100 rounded-lg">
+                            <span class="text-2xl">💻</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Dự Án Code</p>
+                            <p class="text-2xl font-bold text-gray-900">36</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng Quản Lý Admin -->
+            <div class="admin-grid">
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-blue-100 rounded-lg">
+                            <span class="text-2xl">📚</span>
+                        </div>
+                        <h3 class="ml-4 text-xl font-semibold text-gray-900">Quản Lý Khóa Học</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Tạo, chỉnh sửa và tổ chức nội dung giáo dục và các mô-đun học tập</p>
+                    <div class="space-y-2">
+                        <button
+                            class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Tạo
+                            Khóa Học Mới</button>
+                        <button
+                            class="w-full border border-blue-600 text-blue-600 py-2 px-4 rounded-lg hover:bg-blue-50 transition-colors">Quản
+                            Lý Khóa Học</button>
+                        <button
+                            class="w-full border border-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-50 transition-colors">Xem
+                            Thống Kê</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-green-100 rounded-lg">
+                            <span class="text-2xl">👥</span>
+                        </div>
+                        <h3 class="ml-4 text-xl font-semibold text-gray-900">Quản Lý Người Dùng</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Quản lý người dùng đã đăng ký, vai trò, quyền hạn và hoạt động người
+                        dùng</p>
+                    <div class="space-y-2">
+                        <button
+                            class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors">Xem
+                            Tất Cả Người Dùng</button>
+                        <button
+                            class="w-full border border-green-600 text-green-600 py-2 px-4 rounded-lg hover:bg-green-50 transition-colors">Quản
+                            Lý Vai Trò</button>
+                        <button
+                            class="w-full border border-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-50 transition-colors">Báo
+                            Cáo Người Dùng</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-purple-100 rounded-lg">
+                            <span class="text-2xl">💻</span>
+                        </div>
+                        <h3 class="ml-4 text-xl font-semibold text-gray-900">Quản Lý Mã Nguồn</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Lưu trữ, phân loại và chia sẻ các dự án lập trình và kho lưu trữ</p>
+                    <div class="space-y-2">
+                        <button
+                            class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors">Kho
+                            Lưu Trữ Mới</button>
+                        <button
+                            class="w-full border border-purple-600 text-purple-600 py-2 px-4 rounded-lg hover:bg-purple-50 transition-colors">Quản
+                            Lý Dự Án</button>
+                        <button
+                            class="w-full border border-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-50 transition-colors">Thống
+                            Kê Code</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-orange-100 rounded-lg">
+                            <span class="text-2xl">🎮</span>
+                        </div>
+                        <h3 class="ml-4 text-xl font-semibold text-gray-900">Quản Lý Dự Án</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Xử lý các dự án truyền thông và game đang tiến hành hoặc đã phát hành
+                    </p>
+                    <div class="space-y-2">
+                        <button
+                            class="w-full bg-orange-600 text-white py-2 px-4 rounded-lg hover:bg-orange-700 transition-colors">Dự
+                            Án Mới</button>
+                        <button
+                            class="w-full border border-orange-600 text-orange-600 py-2 px-4 rounded-lg hover:bg-orange-50 transition-colors">Dự
+                            Án Hoạt Động</button>
+                        <button
+                            class="w-full border border-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-50 transition-colors">Lịch
+                            Trình Dự Án</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần Mini Games -->
+        <section id="games-section" class="section-hidden fade-in">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Bộ Sưu Tập Mini Game</h1>
+                <p class="text-gray-600">Các trò chơi tương tác được xây dựng bằng công nghệ web hiện đại</p>
+            </div>
+
+            <!-- Danh Mục Game -->
+            <div class="mb-8">
+                <div class="flex flex-wrap gap-4">
+                    <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">Tất
+                        Cả Game</button>
+                    <button
+                        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Giải
+                        Đố</button>
+                    <button
+                        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Hành
+                        Động</button>
+                    <button
+                        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Chiến
+                        Thuật</button>
+                    <button
+                        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Giáo
+                        Dục</button>
+                </div>
+            </div>
+
+            <div class="game-grid">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                        <span class="text-6xl">🐍</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Rắn Săn Mồi Cổ Điển</h3>
+                        <p class="text-gray-600 mb-4">Game rắn săn mồi cổ điển với điều khiển hiện đại và hoạt ảnh mượt
+                            mà</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">⭐ 4.8 (234 đánh giá)</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Hành Động</span>
+                        </div>
+                        <button
+                            class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Chơi
+                            Ngay</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                        <span class="text-6xl">🧩</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Thử Thách Trí Tuệ</h3>
+                        <p class="text-gray-600 mb-4">Thách thức logic của bạn với các câu đố ngày càng khó</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">⭐ 4.6 (189 đánh giá)</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Giải Đố</span>
+                        </div>
+                        <button
+                            class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors">Chơi
+                            Ngay</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                        <span class="text-6xl">🎯</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Bậc Thầy Bắn Tỉa</h3>
+                        <p class="text-gray-600 mb-4">Kiểm tra độ chính xác và phản xạ của bạn trong game bắn tỉa này
+                        </p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">⭐ 4.7 (156 đánh giá)</span>
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Hành Động</span>
+                        </div>
+                        <button
+                            class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors">Chơi
+                            Ngay</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center">
+                        <span class="text-6xl">🧠</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Thử Thách Trí Nhớ</h3>
+                        <p class="text-gray-600 mb-4">Cải thiện trí nhớ của bạn với các bài tập vui nhộn và hấp dẫn</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">⭐ 4.5 (203 đánh giá)</span>
+                            <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Giáo Dục</span>
+                        </div>
+                        <button
+                            class="w-full bg-orange-600 text-white py-2 px-4 rounded-lg hover:bg-orange-700 transition-colors">Chơi
+                            Ngay</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center">
+                        <span class="text-6xl">♟️</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Bậc Thầy Chiến Thuật</h3>
+                        <p class="text-gray-600 mb-4">Lên kế hoạch cẩn thận cho các nước đi trong game chiến thuật này
+                        </p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">⭐ 4.4 (127 đánh giá)</span>
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">Chiến Thuật</span>
+                        </div>
+                        <button
+                            class="w-full bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700 transition-colors">Chơi
+                            Ngay</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center">
+                        <span class="text-6xl">🎲</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Xúc Xắc May Mắn</h3>
+                        <p class="text-gray-600 mb-4">Tung xúc xắc và thử vận may trong game xác suất này</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">⭐ 4.3 (98 đánh giá)</span>
+                            <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded-full">Giải Trí</span>
+                        </div>
+                        <button
+                            class="w-full bg-teal-600 text-white py-2 px-4 rounded-lg hover:bg-teal-700 transition-colors">Chơi
+                            Ngay</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần Khóa Học -->
+        <section id="courses-section" class="section-hidden fade-in">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Thư Viện Khóa Học & Tài Liệu</h1>
+                <p class="text-gray-600">Tài liệu học tập toàn diện và tài liệu kỹ thuật</p>
+            </div>
+
+            <!-- Danh Mục Khóa Học -->
+            <div class="mb-8">
+                <div class="flex flex-wrap gap-4">
+                    <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">Tất
+                        Cả Khóa Học</button>
+                    <button
+                        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Phát
+                        Triển Web</button>
+                    <button
+                        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Phát
+                        Triển Game</button>
+                    <button
+                        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Thiết
+                        Kế</button>
+                    <button
+                        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Tài
+                        Liệu</button>
+                </div>
+            </div>
+
+            <!-- Lưới Khóa Học -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <span class="text-white text-4xl">⚛️</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Trung Cấp</span>
+                            <span class="ml-2 text-sm text-gray-500">12 bài học • 8.5 giờ</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Phát Triển React Nâng Cao</h3>
+                        <p class="text-gray-600 mb-4">Thành thạo các mẫu React hiện đại, hooks và quản lý state</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">⭐ 4.8 (324 học viên)</span>
+                            <span class="text-lg font-bold text-green-600">Miễn Phí</span>
+                        </div>
+                        <button
+                            class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Bắt
+                            Đầu Khóa Học</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                        <span class="text-white text-4xl">🎮</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Cơ Bản</span>
+                            <span class="ml-2 text-sm text-gray-500">15 bài học • 12.3 giờ</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Cơ Bản Phát Triển Game</h3>
+                        <p class="text-gray-600 mb-4">Tạo các trò chơi tương tác đầu tiên bằng JavaScript và Canvas</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">⭐ 4.6 (189 học viên)</span>
+                            <span class="text-lg font-bold text-green-600">Miễn Phí</span>
+                        </div>
+                        <button
+                            class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors">Bắt
+                            Đầu Khóa Học</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                        <span class="text-white text-4xl">🎨</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Nâng Cao</span>
+                            <span class="ml-2 text-sm text-gray-500">18 bài học • 15.2 giờ</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Thành Thạo Thiết Kế UI/UX</h3>
+                        <p class="text-gray-600 mb-4">Học các nguyên tắc thiết kế hiện đại và tạo giao diện tuyệt đẹp
+                        </p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">⭐ 4.9 (267 học viên)</span>
+                            <span class="text-lg font-bold text-green-600">Miễn Phí</span>
+                        </div>
+                        <button
+                            class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors">Bắt
+                            Đầu Khóa Học</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                        <span class="text-white text-4xl">📱</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Trung Cấp</span>
+                            <span class="ml-2 text-sm text-gray-500">10 bài học • 6.8 giờ</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Phát Triển Ứng Dụng Di Động</h3>
+                        <p class="text-gray-600 mb-4">Xây dựng ứng dụng di động đa nền tảng với React Native</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">⭐ 4.7 (156 học viên)</span>
+                            <span class="text-lg font-bold text-green-600">Miễn Phí</span>
+                        </div>
+                        <button
+                            class="w-full bg-orange-600 text-white py-2 px-4 rounded-lg hover:bg-orange-700 transition-colors">Bắt
+                            Đầu Khóa Học</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center">
+                        <span class="text-white text-4xl">🔧</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded-full">Cơ Bản</span>
+                            <span class="ml-2 text-sm text-gray-500">8 bài học • 4.5 giờ</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Công Cụ & Quy Trình Phát Triển</h3>
+                        <p class="text-gray-600 mb-4">Thành thạo các công cụ phát triển thiết yếu và tối ưu quy trình
+                            làm việc</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">⭐ 4.5 (203 học viên)</span>
+                            <span class="text-lg font-bold text-green-600">Miễn Phí</span>
+                        </div>
+                        <button
+                            class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">Bắt
+                            Đầu Khóa Học</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-teal-500 to-green-600 flex items-center justify-center">
+                        <span class="text-white text-4xl">📖</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded-full">Tham Khảo</span>
+                            <span class="ml-2 text-sm text-gray-500">Tài Liệu</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Trung Tâm Tài Liệu API</h3>
+                        <p class="text-gray-600 mb-4">Tài liệu tham khảo API toàn diện và tài liệu kỹ thuật</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">📚 50+ tài liệu API</span>
+                            <span class="text-lg font-bold text-green-600">Miễn Phí</span>
+                        </div>
+                        <button
+                            class="w-full bg-teal-600 text-white py-2 px-4 rounded-lg hover:bg-teal-700 transition-colors">Duyệt
+                            Tài Liệu</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần Giới Thiệu -->
+        <section id="about-section" class="section-hidden fade-in">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Giới Thiệu MZHub </h1>
+                <p class="text-gray-600">Tìm hiểu thêm về nền tảng và sứ mệnh của chúng tôi</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Sứ Mệnh Của Chúng Tôi</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        DevHub Pro là một nền tảng phát triển đa phương tiện toàn diện được thiết kế để trao quyền cho
+                        các nhà sáng tạo,
+                        lập trình viên và người học. Chúng tôi tin vào việc làm cho nội dung giáo dục chất lượng cao và
+                        các công cụ phát triển
+                        có thể tiếp cận được với mọi người, bất kể nền tảng hay mức độ kinh nghiệm của họ.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Nền tảng của chúng tôi kết hợp các trải nghiệm học tập tương tác, dự án lập trình thực tế và
+                        mini-game hấp dẫn
+                        để tạo ra một hệ sinh thái độc đáo nơi học tập gặp gỡ sáng tạo. Dù bạn là người mới bắt đầu thực
+                        hiện những bước
+                        đầu tiên trong lập trình hay là một lập trình viên có kinh nghiệm muốn mở rộng kỹ năng, DevHub
+                        Pro cung cấp các
+                        công cụ và tài nguyên bạn cần.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Học Tập Tương Tác</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Mã Nguồn Mở</span>
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Cộng Đồng Hướng
+                            Dẫn</span>
+                        <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">Truy Cập Miễn
+                            Phí</span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl p-8 text-white">
+                    <h3 class="text-2xl font-bold mb-6">Tính Năng Nền Tảng</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-sm">🎮</span>
+                            </div>
+                            <span>Mini-game tương tác và công cụ học tập</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-sm">📚</span>
+                            </div>
+                            <span>Thư viện khóa học và hướng dẫn toàn diện</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-sm">💻</span>
+                            </div>
+                            <span>Quản lý và chia sẻ mã nguồn</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-sm">📖</span>
+                            </div>
+                            <span>Tài liệu kỹ thuật và tham khảo API</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div
+                                class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-sm">👥</span>
+                            </div>
+                            <span>Hợp tác cộng đồng và hỗ trợ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phần Giá Trị -->
+            <div class="bg-white rounded-xl shadow-md p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">Giá Trị Của Chúng Tôi</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🚀</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Đổi Mới</h3>
+                        <p class="text-gray-600">Chúng tôi liên tục đẩy ranh giới của những gì có thể trong học tập trực
+                            tuyến và phát triển.</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🤝</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Cộng Đồng</h3>
+                        <p class="text-gray-600">Chúng tôi tin vào sức mạnh của học tập hướng dẫn cộng đồng và phát
+                            triển hợp tác.</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🎯</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Xuất Sắc</h3>
+                        <p class="text-gray-600">Chúng tôi phấn đấu cho sự xuất sắc trong mọi việc chúng tôi làm, từ
+                            chất lượng nội dung đến trải nghiệm người dùng.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần Liên Hệ -->
+        <section id="contact-section" class="section-hidden fade-in">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Liên Hệ & Hỗ Trợ</h1>
+                <p class="text-gray-600">Liên hệ với chúng tôi để được tư vấn và hỗ trợ kỹ thuật</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Form Liên Hệ -->
+                <div class="bg-white rounded-xl shadow-md p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Gửi Tin Nhắn Cho Chúng Tôi</h2>
+                    <form onsubmit="handleContactForm(event)">
+                        <div class="mb-4">
+                            <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-2">Họ và
+                                Tên</label>
+                            <input type="text" id="contact-name" name="name" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-2">Địa Chỉ
+                                Email</label>
+                            <input type="email" id="contact-email" name="email" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="contact-subject" class="block text-sm font-medium text-gray-700 mb-2">Chủ
+                                Đề</label>
+                            <select id="contact-subject" name="subject" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                <option value="">Chọn chủ đề</option>
+                                <option value="general">Tư Vấn Chung</option>
+                                <option value="technical">Hỗ Trợ Kỹ Thuật</option>
+                                <option value="course">Câu Hỏi Khóa Học</option>
+                                <option value="bug">Báo Lỗi</option>
+                                <option value="feature">Yêu Cầu Tính Năng</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="contact-message" class="block text-sm font-medium text-gray-700 mb-2">Tin
+                                Nhắn</label>
+                            <textarea id="contact-message" name="message" rows="5" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-gradient-to-r from-purple-500 to-blue-500 text-white py-3 px-4 rounded-lg font-semibold hover:from-purple-600 hover:to-blue-600 transition-all">
+                            Gửi Tin Nhắn
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Thông Tin Liên Hệ -->
+                <div>
+                    <div class="bg-white rounded-xl shadow-md p-8 mb-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Liên Hệ</h2>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <span class="text-blue-600">📧</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Hỗ Trợ Email</h3>
+                                    <p class="text-gray-600">mzhub@gamil.com</p>
+                                    <p class="text-sm text-gray-500">Chúng tôi thường phản hồi trong vòng 24 giờ</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                                    <span class="text-green-600">💬</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Chat Trực Tiếp</h3>
+                                    <p class="text-gray-600">Có sẵn 9 AM - 6 PM</p>
+                                    <p class="text-sm text-gray-500">Thứ Hai đến Thứ Sáu</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                                    <span class="text-purple-600">📚</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Tài Liệu</h3>
+                                    <p class="text-gray-600">Hướng dẫn và tutorial toàn diện</p>
+                                    <button onclick="showSection('courses')"
+                                        class="text-sm text-purple-600 hover:text-purple-800">Duyệt Tài Liệu →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phần FAQ -->
+                    <div class="bg-white rounded-xl shadow-md p-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Câu Hỏi Thường Gặp</h2>
+                        <div class="space-y-4">
+                            <div class="border-b border-gray-200 pb-4">
+                                <h3 class="font-semibold text-gray-900 mb-2">MZ Hub có miễn phí sử dụng không?</h3>
+                                <p class="text-gray-600 text-sm">Có! Tất cả khóa học, game và tài liệu của chúng tôi đều
+                                    hoàn toàn miễn phí truy cập.</p>
+                            </div>
+
+                            <div class="border-b border-gray-200 pb-4">
+                                <h3 class="font-semibold text-gray-900 mb-2">Làm thế nào để tạo tài khoản?</h3>
+                                <p class="text-gray-600 text-sm">Nhấp vào nút "Đăng Ký" trên thanh điều hướng và điền
+                                    vào form đăng ký.</p>
+                            </div>
+
+                            <div class="border-b border-gray-200 pb-4">
+                                <h3 class="font-semibold text-gray-900 mb-2">Tôi có thể đóng góp cho nền tảng không?
+                                </h3>
+                                <p class="text-gray-600 text-sm">Tuyệt đối! Chúng tôi hoan nghênh sự đóng góp từ cộng
+                                    đồng. Liên hệ với chúng tôi để tìm hiểu thêm.</p>
+                            </div>
+
+                            <div>
+                                <h3 class="font-semibold text-gray-900 mb-2">Làm thế nào để báo lỗi?</h3>
+                                <p class="text-gray-600 text-sm">Sử dụng form liên hệ ở trên với "Báo Lỗi" làm chủ đề,
+                                    hoặc email trực tiếp cho chúng tôi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Thông Báo Thành Công -->
+    <div id="success-message"
+        class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg section-hidden">
+        <div class="flex items-center">
+            <span class="mr-2">✓</span>
+            <span id="success-text">Thành công!</span>
+        </div>
+    </div>
+
+   
+    <script src="/assets/js/main.js"></script>
+    
+</body>
+
+</html>

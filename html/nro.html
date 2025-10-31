@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./assets/image/logo.png">
+    <title>Ngọc Rồng Online - Cộng Đồng Game Thủ Việt Nam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dragon-orange': '#FF6B35',
+                        'kamehameha-blue': '#4A90E2',
+                        'golden-ball': '#FFD700',
+                        'saiyan-red': '#FF4444',
+                        'namek-green': '#32CD32',
+                        'space-dark': '#1A1A2E',
+                        'vietnam-red': '#DA020E',
+                        'vietnam-yellow': '#FFFF00'
+                    },
+                    animation: {
+                        'dragon-glow': 'dragonGlow 3s ease-in-out infinite',
+                        'float-up': 'floatUp 2s ease-in-out infinite',
+                        'power-pulse': 'powerPulse 2s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(74, 144, 226, 0.15) 0%, transparent 50%);
+        }
+        
+        @keyframes dragonGlow {
+            0%, 100% { 
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+                transform: scale(1);
+            }
+            50% { 
+                text-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.3);
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes powerPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 68, 68, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(255, 68, 68, 0.8), 0 0 60px rgba(255, 68, 68, 0.2); }
+        }
+        
+        .news-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,215,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,215,0,0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .forum-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .forum-card:hover {
+            transform: translateX(8px);
+            border-left-color: #FFD700;
+            background: rgba(255,215,0,0.1);
+        }
+        
+        .marketplace-item {
+            background: linear-gradient(135deg, rgba(50,205,50,0.1) 0%, rgba(50,205,50,0.05) 100%);
+            border: 1px solid rgba(50,205,50,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .marketplace-item:hover {
+            transform: scale(1.02);
+            border-color: rgba(50,205,50,0.6);
+            box-shadow: 0 10px 30px rgba(50,205,50,0.2);
+        }
+        
+        .vietnam-flag {
+            background: linear-gradient(to right, #DA020E 0%, #DA020E 100%);
+            position: relative;
+        }
+        
+        .vietnam-flag::after {
+            content: '⭐';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #FFFF00;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body class="h-full bg-space-dark text-white">
+    <!-- Navigation -->
+    <nav class="bg-black bg-opacity-90 backdrop-filter backdrop-blur-lg sticky top-0 z-50 border-b border-golden-ball border-opacity-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="text-2xl font-bold text-golden-ball animate-dragon-glow">🐉 Ngọc Rồng Online</div>
+                    <div class="vietnam-flag w-8 h-5 rounded-sm"></div>
+                    <div class="hidden md:flex space-x-6">
+                        <button onclick="showSection('home')" class="nav-btn text-white hover:text-golden-ball transition-colors">Trang Chủ</button>
+                        <button onclick="showSection('news')" class="nav-btn text-white hover:text-golden-ball transition-colors">Tin Tức</button>
+                        <button onclick="showSection('forums')" class="nav-btn text-white hover:text-golden-ball transition-colors">Diễn Đàn</button>
+                        <button onclick="showSection('marketplace')" class="nav-btn text-white hover:text-golden-ball transition-colors">Chợ Đồ</button>
+                        <button onclick="showSection('guides')" class="nav-btn text-white hover:text-golden-ball transition-colors">Hướng Dẫn</button>
+                        <button onclick="showSection('events')" class="nav-btn text-white hover:text-golden-ball transition-colors">Sự Kiện</button>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div id="userInfo" class="hidden items-center space-x-3">
+                        <div class="text-sm">
+                            <div class="text-golden-ball font-semibold" id="username">SonGoku_VN</div>
+                            <div class="text-xs text-gray-400">Cấp độ: <span id="playerLevel">999</span></div>
+                        </div>
+                        <div class="w-10 h-10 bg-gradient-to-r from-dragon-orange to-saiyan-red rounded-full flex ems-center justify-center text-lg">🥋</div>
+                    </div>
+                    <button id="loginBtn" class="bg-kamehameha-blue hover:bg-blue-600 px-4 py-2 rounded-full transition-colors animate-power-pulse">
+                        Đăng Nhập
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="min-h-screen">
+        <!-- Home Section -->
+        <section id="homeSection" class="section-content">
+            <!-- Hero Section -->
+            <div class="hero-bg py-20 relative">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-dragon-glow">
+                        <span class="text-golden-ball">NGỌC RỒNG</span><br>
+                        <span class="text-white">VH</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                        Cộng đồng game thủ Ngọc Rồng VH lớn nhất Việt Nam! Tham gia ngay để trở thành chiến binh mạnh nhất!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="showSection('forums')" class="bg-dragon-orange hover:bg-orange-600 px-8 py-4 rounded-full text-lg font-bold transition-all transform hover:scale-105">
+                            Tham Gia Cộng Đồng 🐲
+                        </button>
+                        <button onclick="showSection('guides')" class="bg-transparent border-2 border-golden-ball text-golden-ball hover:bg-golden-ball hover:text-black px-8 py-4 rounded-full text-lg font-bold transition-all">
+                            Hướng Dẫn Newbie ⚡
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="py-16 bg-gradient-to-r from-space-dark to-gray-900">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        <div class="text-center p-6 bg-black bg-opacity-50 rounded-2xl border border-golden-ball border-opacity-30 animate-float-up">
+                            <div class="text-4xl mb-2">👥</div>
+                            <div class="text-3xl font-bold text-golden-ball">25,847</div>
+                            <div class="text-gray-400">Thành Viên</div>
+                        </div>
+                        <div class="text-center p-6 bg-black bg-opacity-50 rounded-2xl border border-kamehameha-blue border-opacity-30 animate-float-up" style="animation-delay: 0.2s">
+                            <div class="text-4xl mb-2">💬</div>
+                            <div class="text-3xl font-bold text-kamehameha-blue">156,234</div>
+                            <div class="text-gray-400">Bài Viết</div>
+                        </div>
+                        <div class="text-center p-6 bg-black bg-opacity-50 rounded-2xl border border-saiyan-red border-opacity-30 animate-float-up" style="animation-delay: 0.4s">
+                            <div class="text-4xl mb-2">⚔️</div>
+                            <div class="text-3xl font-bold text-saiyan-red">3,456</div>
+                            <div class="text-gray-400">Trận Đấu Hôm Nay</div>
+                        </div>
+                        <div class="text-center p-6 bg-black bg-opacity-50 rounded-2xl border border-namek-green border-opacity-30 animate-float-up" style="animation-delay: 0.6s">
+                            <div class="text-4xl mb-2">🏆</div>
+                            <div class="text-3xl font-bold text-namek-green">12</div>
+                            <div class="text-gray-400">Sự Kiện Đang Diễn Ra</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Latest News Preview -->
+            <div class="py-16 bg-space-dark">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-golden-ball">Tin Tức Mới Nhất</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="news-card rounded-2xl p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-saiyan-red text-white px-3 py-1 rounded-full text-sm font-bold">HOT</span>
+                                <span class="text-gray-400 text-sm ml-4">2 giờ trước</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Cập Nhật Phiên Bản 2.4.5</h3>
+                            <p class="text-gray-300 mb-4">Thêm nhiều tính năng mới, cân bằng nhân vật và sửa lỗi...</p>
+                            <button class="text-golden-ball hover:text-yellow-300 font-semibold">Đọc Thêm →</button>
+                        </div>
+                        
+                        <div class="news-card rounded-2xl p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-kamehameha-blue text-white px-3 py-1 rounded-full text-sm font-bold">SỰ KIỆN</span>
+                                <span class="text-gray-400 text-sm ml-4">1 ngày trước</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Giải Đấu Võ Thuật Thiên Hạ</h3>
+                            <p class="text-gray-300 mb-4">Đăng ký tham gia giải đấu lớn nhất năm với giải thưởng khủng...</p>
+                            <button class="text-golden-ball hover:text-yellow-300 font-semibold">Đọc Thêm →</button>
+                        </div>
+                        
+                        <div class="news-card rounded-2xl p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-namek-green text-white px-3 py-1 rounded-full text-sm font-bold">HƯỚNG DẪN</span>
+                                <span class="text-gray-400 text-sm ml-4">3 ngày trước</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Bí Kíp Luyện Cấp Nhanh</h3>
+                            <p class="text-gray-300 mb-4">Chia sẻ những mẹo hay giúp bạn lên cấp nhanh chóng...</p>
+                            <button class="text-golden-ball hover:text-yellow-300 font-semibold">Đọc Thêm →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section id="newsSection" class="section-content hidden py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12 text-golden-ball">Tin Tức & Cập Nhật</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-6">
+                        <article class="news-card rounded-2xl p-8">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-saiyan-red text-white px-4 py-2 rounded-full font-bold">CẬP NHẬT QUAN TRỌNG</span>
+                                <span class="text-gray-400 ml-4">15/12/2024 - 14:30</span>
+                            </div>
+                            <h2 class="text-3xl font-bold mb-4 text-white">Phiên Bản 2.4.5: Siêu Saiyan God Ra Mắt!</h2>
+                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                Chúng tôi vui mừng thông báo phiên bản cập nhật lớn nhất trong năm đã chính thức ra mắt! 
+                                Với sự xuất hiện của trạng thái Siêu Saiyan God, các chiến binh sẽ có cơ hội trải nghiệm 
+                                sức mạnh thần thánh chưa từng có...
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-golden-ball text-black px-3 py-1 rounded-full text-sm">Siêu Saiyan God</span>
+                                <span class="bg-kamehameha-blue text-white px-3 py-1 rounded-full text-sm">Kỹ năng mới</span>
+                                <span class="bg-namek-green text-white px-3 py-1 rounded-full text-sm">Cân bằng</span>
+                            </div>
+                            <button class="bg-dragon-orange hover:bg-orange-600 px-6 py-3 rounded-full font-bold transition-colors">
+                                Xem Chi Tiết
+                            </button>
+                        </article>
+
+                        <article class="news-card rounded-2xl p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-kamehameha-blue text-white px-3 py-1 rounded-full text-sm font-bold">SỰ KIỆN</span>
+                                <span class="text-gray-400 text-sm ml-4">14/12/2024 - 10:00</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3 text-white">Lễ Hội Mùa Đông 2024</h3>
+                            <p class="text-gray-300 mb-4">
+                                Tham gia lễ hội mùa đông với nhiều hoạt động thú vị và phần thưởng hấp dẫn. 
+                                Đặc biệt có cơ hội nhận được trang phục Giáng Sinh độc quyền...
+                            </p>
+                            <button class="text-golden-ball hover:text-yellow-300 font-semibold">Tham Gia Ngay →</button>
+                        </article>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-black bg-opacity-50 rounded-2xl p-6 border border-golden-ball border-opacity-30">
+                            <h3 class="text-xl font-bold mb-4 text-golden-ball">🔥 Tin Nóng</h3>
+                            <div class="space-y-4">
+                                <div class="border-b border-gray-700 pb-3">
+                                    <h4 class="font-semibold text-white mb-1">Server mới "Trái Đất" mở cửa</h4>
+                                    <p class="text-sm text-gray-400">30 phút trước</p>
+                                </div>
+                                <div class="border-b border-gray-700 pb-3">
+                                    <h4 class="font-semibold text-white mb-1">Giải đấu Bang Hội tuần này</h4>
+                                    <p class="text-sm text-gray-400">2 giờ trước</p>
+                                </div>
+                                <div class="border-b border-gray-700 pb-3">
+                                    <h4 class="font-semibold text-white mb-1">Bảo trì server định kỳ</h4>
+                                    <p class="text-sm text-gray-400">1 ngày trước</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-black bg-opacity-50 rounded-2xl p-6 border border-namek-green border-opacity-30">
+                            <h3 class="text-xl font-bold mb-4 text-namek-green">📊 Thống Kê</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Người chơi online:</span>
+                                    <span class="text-golden-ball font-bold">8,547</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Bang hội hoạt động:</span>
+                                    <span class="text-golden-ball font-bold">1,234</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-300">Trận đấu hôm nay:</span>
+                                    <span class="text-golden-ball font-bold">15,678</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forums Section -->
+        <section id="forumsSection" class="section-content hidden py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center mb-12">
+                    <h2 class="text-4xl font-bold text-golden-ball">Diễn Đàn Cộng Đồng</h2>
+                    <button onclick="openNewTopicModal()" class="bg-dragon-orange hover:bg-orange-600 px-6 py-3 rounded-full font-bold transition-colors">
+                        + Tạo Chủ Đề Mới
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    <!-- Forum Categories -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-bold text-kamehameha-blue">Danh Mục</h3>
+                        <div class="space-y-2">
+                            <button onclick="filterForum('all')" class="forum-filter-btn active w-full text-left p-3 bg-black bg-opacity-50 rounded-lg hover:bg-opacity-70 transition-colors">
+                                🌟 Tất Cả
+                            </button>
+                            <button onclick="filterForum('guides')" class="forum-filter-btn w-full text-left p-3 bg-black bg-opacity-50 rounded-lg hover:bg-opacity-70 transition-colors">
+                                📚 Hướng Dẫn
+                            </button>
+                            <button onclick="filterForum('team')" class="forum-filter-btn w-full text-left p-3 bg-black bg-opacity-50 rounded-lg hover:bg-opacity-70 transition-colors">
+                                👥 Tuyển Đội
+                            </button>
+                            <button onclick="filterForum('pvp')" class="forum-filter-btn w-full text-left p-3 bg-black bg-opacity-50 rounded-lg hover:bg-opacity-70 transition-colors">
+                                ⚔️ PvP & Giải Đấu
+                            </button>
+                            <button onclick="filterForum('general')" class="forum-filter-btn w-full text-left p-3 bg-black bg-opacity-50 rounded-lg hover:bg-opacity-70 transition-colors">
+                                💬 Tán Gẫu
+                            </button>
+                            <button onclick="filterForum('fanart')" class="forum-filter-btn w-full text-left p-3 bg-black bg-opacity-50 rounded-lg hover:bg-opacity-70 transition-colors">
+                                🎨 Fan Art
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Forum Topics -->
+                    <div class="lg:col-span-3">
+                        <div id="forumTopics" class="space-y-4">
+                            <!-- Topics will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace Section -->
+        <section id="marketplaceSection" class="section-content hidden py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center mb-12">
+                    <h2 class="text-4xl font-bold text-golden-ball">Chợ Đồ - Giao Dịch</h2>
+                    <button onclick="openSellItemModal()" class="bg-namek-green hover:bg-green-600 px-6 py-3 rounded-full font-bold transition-colors">
+                        + Đăng Bán
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="marketplaceItems">
+                    <!-- Marketplace items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Guides Section -->
+        <section id="guidesSection" class="section-content hidden py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12 text-golden-ball">Hướng Dẫn Game</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="news-card rounded-2xl p-8">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-golden-ball text-black px-4 py-2 rounded-full font-bold">NEWBIE</span>
+                            </div>
+                            <h3 class="text-3xl font-bold mb-4 text-white">Hướng Dẫn Người Chơi Mới</h3>
+                            <p class="text-gray-300 mb-6">
+                                Bạn mới bắt đầu chơi Ngọc Rồng Online? Đây là hướng dẫn chi tiết từ A-Z 
+                                giúp bạn nhanh chóng làm quen với thế giới Dragon Ball...
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div class="bg-black bg-opacity-30 p-4 rounded-lg">
+                                    <h4 class="font-bold text-kamehameha-blue mb-2">🎯 Chọn Hành Tinh</h4>
+                                    <p class="text-sm text-gray-300">Trái Đất, Namek, hay Xayda?</p>
+                                </div>
+                                <div class="bg-black bg-opacity-30 p-4 rounded-lg">
+                                    <h4 class="font-bold text-saiyan-red mb-2">⚡ Luyện Cấp</h4>
+                                    <p class="text-sm text-gray-300">Cách lên cấp nhanh nhất</p>
+                                </div>
+                            </div>
+                            <button class="bg-dragon-orange hover:bg-orange-600 px-6 py-3 rounded-full font-bold transition-colors">
+                                Xem Hướng Dẫn Đầy Đủ
+                            </button>
+                        </div>
+
+                        <div class="news-card rounded-2xl p-6">
+                            <h3 class="text-2xl font-bold mb-4 text-white">Bí Kíp Chiến Đấu PvP</h3>
+                            <p class="text-gray-300 mb-4">
+                                Những chiến thuật và combo hiệu quả nhất trong các trận đấu PvP. 
+                                Từ cơ bản đến nâng cao cho mọi cấp độ...
+                            </p>
+                            <button class="text-golden-ball hover:text-yellow-300 font-semibold">Đọc Ngay →</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-black bg-opacity-50 rounded-2xl p-6 border border-dragon-orange border-opacity-30">
+                            <h3 class="text-xl font-bold mb-4 text-dragon-orange">🔥 Hướng Dẫn Hot</h3>
+                            <div class="space-y-4">
+                                <div class="border-b border-gray-700 pb-3">
+                                    <h4 class="font-semibold text-white mb-1">Cách lên Siêu Saiyan</h4>
+                                    <p class="text-sm text-gray-400">👁️ 15,234 lượt xem</p>
+                                </div>
+                                <div class="border-b border-gray-700 pb-3">
+                                    <h4 class="font-semibold text-white mb-1">Build nhân vật mạnh nhất</h4>
+                                    <p class="text-sm text-gray-400">👁️ 12,567 lượt xem</p>
+                                </div>
+                                <div class="border-b border-gray-700 pb-3">
+                                    <h4 class="font-semibold text-white mb-1">Kiếm tiền nhanh trong game</h4>
+                                    <p class="text-sm text-gray-400">👁️ 9,876 lượt xem</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-black bg-opacity-50 rounded-2xl p-6 border border-kamehameha-blue border-opacity-30">
+                            <h3 class="text-xl font-bold mb-4 text-kamehameha-blue">📋 Danh Mục</h3>
+                            <div class="space-y-2">
+                                <button class="w-full text-left p-2 hover:bg-gray-700 rounded transition-colors">Hướng dẫn cơ bản</button>
+                                <button class="w-full text-left p-2 hover:bg-gray-700 rounded transition-colors">Chiến thuật PvP</button>
+                                <button class="w-full text-left p-2 hover:bg-gray-700 rounded transition-colors">Luyện cấp hiệu quả</button>
+                                <button class="w-full text-left p-2 hover:bg-gray-700 rounded transition-colors">Kinh nghiệm hay</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="eventsSection" class="section-content hidden py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12 text-golden-ball">Sự Kiện Đang Diễn Ra</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gradient-to-br from-saiyan-red to-dragon-orange rounded-2xl p-6 text-white">
+                        <div class="text-4xl mb-4">🏆</div>
+                        <h3 class="text-2xl font-bold mb-3">Giải Đấu Võ Thuật Thiên Hạ</h3>
+                        <p class="mb-4">Tham gia giải đấu lớn nhất năm! Chiến thắng để nhận giải thưởng khủng.</p>
+                        <div class="text-sm mb-4">
+                            <div>⏰ Kết thúc: <span class="font-bold">3 ngày 14 giờ</span></div>
+                            <div>👥 Đã đăng ký: <span class="font-bold">2,847 người</span></div>
+                        </div>
+                        <button class="w-full bg-white text-saiyan-red font-bold py-2 rounded-full hover:bg-gray-100 transition-colors">
+                            Đăng Ký Tham Gia
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-kamehameha-blue to-space-dark rounded-2xl p-6 text-white">
+                        <div class="text-4xl mb-4">⚡</div>
+                        <h3 class="text-2xl font-bold mb-3">Tuần Lễ EXP x3</h3>
+                        <p class="mb-4">Cơ hội vàng để lên cấp nhanh chóng với kinh nghiệm gấp 3 lần!</p>
+                        <div class="text-sm mb-4">
+                            <div>⏰ Còn lại: <span class="font-bold">2 ngày 8 giờ</span></div>
+                            <div>🎯 Bonus: <span class="font-bold">+300% EXP</span></div>
+                        </div>
+                        <button class="w-full bg-white text-kamehameha-blue font-bold py-2 rounded-full hover:bg-gray-100 transition-colors">
+                            Bắt Đầu Luyện Tập
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-namek-green to-space-dark rounded-2xl p-6 text-white">
+                        <div class="text-4xl mb-4">🐉</div>
+                        <h3 class="text-2xl font-bold mb-3">Săn Ngọc Rồng</h3>
+                        <p class="mb-4">Thu thập đủ 7 viên Ngọc Rồng để thực hiện điều ước của bạn!</p>
+                        <div class="text-sm mb-4">
+                            <div>⏰ Kết thúc: <span class="font-bold">1 tuần</span></div>
+                            <div>🔮 Đã tìm thấy: <span class="font-bold">4/7 viên</span></div>
+                        </div>
+                        <button class="w-full bg-white text-namek-green font-bold py-2 rounded-full hover:bg-gray-100 transition-colors">
+                            Tìm Kiếm Ngay
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-12 bg-black bg-opacity-50 rounded-2xl p-8 border border-golden-ball border-opacity-30">
+                    <h3 class="text-2xl font-bold mb-6 text-golden-ball text-center">📅 Lịch Sự Kiện Sắp Tới</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex items-center space-x-4 p-4 bg-gray-800 rounded-lg">
+                            <div class="text-3xl">🎄</div>
+                            <div>
+                                <h4 class="font-bold text-white">Lễ Hội Giáng Sinh</h4>
+                                <p class="text-sm text-gray-400">Bắt đầu: 20/12/2024</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 p-4 bg-gray-800 rounded-lg">
+                            <div class="text-3xl">🎊</div>
+                            <div>
+                                <h4 class="font-bold text-white">Tết Nguyên Đán 2025</h4>
+                                <p class="text-sm text-gray-400">Bắt đầu: 25/01/2025</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-golden-ball border-opacity-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold text-golden-ball mb-4">🐉 Ngọc Rồng Online</div>
+                    <p class="text-gray-400 mb-4">Cộng đồng game thủ Dragon Ball lớn nhất Việt Nam</p>
+                    <div class="flex space-x-4">
+                        <button class="text-2xl hover:text-golden-ball transition-colors">📘</button>
+                        <button class="text-2xl hover:text-golden-ball transition-colors">📺</button>
+                        <button class="text-2xl hover:text-golden-ball transition-colors">📱</button>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Liên Kết</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <div><a href="#" class="hover:text-golden-ball transition-colors">Tải Game</a></div>
+                        <div><a href="#" class="hover:text-golden-ball transition-colors">Hướng Dẫn</a></div>
+                        <div><a href="#" class="hover:text-golden-ball transition-colors">Nạp Thẻ</a></div>
+                        <div><a href="#" class="hover:text-golden-ball transition-colors">Hỗ Trợ</a></div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Cộng Đồng</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <div><a href="#" class="hover:text-golden-ball transition-colors">Diễn Đàn</a></div>
+                        <div><a href="#" class="hover:text-golden-ball transition-colors">Facebook</a></div>
+                        <div><a href="#" class="hover:text-golden-ball transition-colors">Discord</a></div>
+                        <div><a href="#" class="hover:text-golden-ball transition-colors">YouTube</a></div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Thông Tin</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <div>📧 support@nro.vn</div>
+                        <div>📞 1900-xxxx</div>
+                        <div>🕒 24/7 Hỗ trợ</div>
+                        <div class="vietnam-flag w-6 h-4 rounded-sm mt-2"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Ngọc Rồng Online Vietnam. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-75 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-space-dark border border-golden-ball rounded-2xl max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-golden-ball">Đăng Nhập</h3>
+                    <button id="closeLogin" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+                </div>
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <label for="loginUsername" class="block text-sm font-medium text-gray-300 mb-1">Tên Tài Khoản</label>
+                        <input type="text" id="loginUsername" name="username" required 
+                               class="w-full px-3 py-2 bg-black border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-golden-ball">
+                    </div>
+                    <div>
+                        <label for="loginPassword" class="block text-sm font-medium text-gray-300 mb-1">Mật Khẩu</label>
+                        <input type="password" id="loginPassword" name="password" required 
+                               class="w-full px-3 py-2 bg-black border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-golden-ball">
+                    </div>
+                    <button type="submit" class="w-full bg-dragon-orange text-white py-3 rounded-full font-bold hover:bg-orange-600 transition-colors">
+                        Đăng Nhập 🔥
+                    </button>
+                </form>
+                <p class="text-center text-gray-400 mt-4">
+                    Chưa có tài khoản? <button id="registerLink" class="text-golden-ball hover:underline">Đăng Ký Ngay</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Topic Modal -->
+    <div id="newTopicModal" class="fixed inset-0 bg-black bg-opacity-75 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-space-dark border border-golden-ball rounded-2xl max-w-2xl w-full p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-golden-ball">Tạo Chủ Đề Mới</h3>
+                    <button id="closeNewTopic" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+                </div>
+                <form id="newTopicForm" class="space-y-4">
+                    <div>
+                        <label for="topicTitle" class="block text-sm font-medium text-gray-300 mb-1">Tiêu Đề</label>
+                        <input type="text" id="topicTitle" name="title" required 
+                               class="w-full px-3 py-2 bg-black border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-golden-ball">
+                    </div>
+                    <div>
+                        <label for="topicCategory" class="block text-sm font-medium text-gray-300 mb-1">Danh Mục</label>
+                        <select id="topicCategory" name="category" required 
+                                class="w-full px-3 py-2 bg-black border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-golden-ball">
+                            <option value="guides">📚 Hướng Dẫn</option>
+                            <option value="team">👥 Tuyển Đội</option>
+                            <option value="pvp">⚔️ PvP & Giải Đấu</option>
+                            <option value="general">💬 Tán Gẫu</option>
+                            <option value="fanart">🎨 Fan Art</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="topicContent" class="block text-sm font-medium text-gray-300 mb-1">Nội Dung</label>
+                        <textarea id="topicContent" name="content" rows="6" required 
+                                  class="w-full px-3 py-2 bg-black border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-golden-ball resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-dragon-orange text-white py-3 rounded-full font-bold hover:bg-orange-600 transition-colors">
+                        Đăng Bài 🚀
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sell Item Modal -->
+    <div id="sellItemModal" class="fixed inset-0 bg-black bg-opacity-75 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-space-dark border border-namek-green rounded-2xl max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-namek-green">Đăng Bán Vật Phẩm</h3>
+                    <button id="closeSellItem" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+                </div>
+                <form id="sellItemForm" class="space-y-4">
+                    <div>
+                        <label for="itemName" class="block text-sm font-medium text-gray-300 mb-1">Tên Vật Phẩm</label>
+                        <input type="text" id="itemName" name="itemName" required 
+                               class="w-full px-3 py-2 bg-black border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-namek-green">
+                    </div>
+                    <div>
+                        <label for="itemPrice" class="block text-sm font-medium text-gray-300 mb-1">Giá (Vàng)</label>
+                        <input type="number" id="itemPrice" name="itemPrice" required 
+                               class="w-full px-3 py-2 bg-black border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-namek-green">
+                    </div>
+                    <div>
+                        <label for="itemDescription" class="block text-sm font-medium text-gray-300 mb-1">Mô Tả</label>
+                        <textarea id="itemDescription" name="itemDescription" rows="3" 
+                                  class="w-full px-3 py-2 bg-black border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-namek-green resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-namek-green text-white py-3 rounded-full font-bold hover:bg-green-600 transition-colors">
+                        Đăng Bán 💰
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        const forumTopics = [
+            {
+                id: 1,
+                title: "Hướng dẫn lên Siêu Saiyan cho người mới",
+                category: "guides",
+                author: "SonGoku_VN",
+                replies: 45,
+                lastReply: "2 giờ trước",
+                level: 999,
+                pinned: true
+            },
+            {
+                id: 2,
+                title: "Tuyển thành viên bang hội Chiến Binh Z",
+                category: "team",
+                author: "Vegeta_Hoang_Tu",
+                replies: 23,
+                lastReply: "4 giờ trước",
+                level: 850,
+                pinned: false
+            },
+            {
+                id: 3,
+                title: "Chia sẻ combo PvP hiệu quả nhất",
+                category: "pvp",
+                author: "Piccolo_Xanh",
+                replies: 67,
+                lastReply: "6 giờ trước",
+                level: 750,
+                pinned: false
+            },
+            {
+                id: 4,
+                title: "Ai có thể giúp mình qua map Frieza không?",
+                category: "general",
+                author: "Gohan_Hoc_Sinh",
+                replies: 12,
+                lastReply: "1 ngày trước",
+                level: 680,
+                pinned: false
+            },
+            {
+                id: 5,
+                title: "Fan art Goku Ultra Instinct của mình",
+                category: "fanart",
+                author: "NgheThuat_DB",
+                replies: 89,
+                lastReply: "1 ngày trước",
+                level: 420,
+                pinned: false
+            }
+        ];
+
+        const marketplaceItems = [
+            {
+                id: 1,
+                name: "Áo Siêu Saiyan +15",
+                price: 50000000,
+                seller: "ThuongGia_VIP",
+                description: "Áo tăng sức mạnh cực khủng",
+                rarity: "legendary"
+            },
+            {
+                id: 2,
+                name: "Găng Tay Thần +12",
+                price: 25000000,
+                seller: "Collector_Pro",
+                description: "Tăng chí mạng 50%",
+                rarity: "epic"
+            },
+            {
+                id: 3,
+                name: "Đậu Thần x100",
+                price: 5000000,
+                seller: "NongDan_Namek",
+                description: "Hồi phục HP/MP tức thì",
+                rarity: "rare"
+            },
+            {
+                id: 4,
+                name: "Nhẫn Potara",
+                price: 100000000,
+                seller: "Kaioshin_VN",
+                description: "Vật phẩm fusion huyền thoại",
+                rarity: "legendary"
+            }
+        ];
+
+        let currentSection = 'home';
+        let currentForumFilter = 'all';
+        let isLoggedIn = false;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            renderForumTopics();
+            renderMarketplace();
+        });
+
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    updateActiveNav(this);
+                });
+            });
+
+            // Login modal
+            document.getElementById('loginBtn').addEventListener('click', openLogin);
+            document.getElementById('closeLogin').addEventListener('click', closeLogin);
+            document.getElementById('registerLink').addEventListener('click', function() {
+                alert('Chức năng đăng ký sẽ chuyển đến trang tạo tài khoản với việc chọn hành tinh và tạo nhân vật!');
+            });
+
+            // Modals
+            document.getElementById('closeNewTopic').addEventListener('click', closeNewTopicModal);
+            document.getElementById('closeSellItem').addEventListener('click', closeSellItemModal);
+
+            // Forms
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('loginUsername').value;
+                login(username);
+            });
+
+            document.getElementById('newTopicForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                createNewTopic();
+            });
+
+            document.getElementById('sellItemForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                sellItem();
+            });
+
+            // Close modals when clicking outside
+            ['loginModal', 'newTopicModal', 'sellItemModal'].forEach(modalId => {
+                document.getElementById(modalId).addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.add('hidden');
+                    }
+                });
+            });
+        }
+
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(s => s.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(section + 'Section').classList.remove('hidden');
+            
+            currentSection = section;
+        }
+
+        function updateActiveNav(activeBtn) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-golden-ball');
+                btn.classList.add('text-white');
+            });
+            activeBtn.classList.remove('text-white');
+            activeBtn.classList.add('text-golden-ball');
+        }
+
+        function login(username) {
+            isLoggedIn = true;
+            document.getElementById('loginBtn').classList.add('hidden');
+            document.getElementById('userInfo').classList.remove('hidden');
+            document.getElementById('userInfo').classList.add('flex');
+            document.getElementById('username').textContent = username;
+            
+            closeLogin();
+            
+            setTimeout(() => {
+                alert(`Chào mừng ${username} trở lại! Sức mạnh của bạn đã tăng lên trong lúc offline! 🔥`);
+            }, 500);
+        }
+
+        function openLogin() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function openNewTopicModal() {
+            if (!isLoggedIn) {
+                alert('Vui lòng đăng nhập để tạo chủ đề mới!');
+                openLogin();
+                return;
+            }
+            document.getElementById('newTopicModal').classList.remove('hidden');
+        }
+
+        function closeNewTopicModal() {
+            document.getElementById('newTopicModal').classList.add('hidden');
+        }
+
+        function openSellItemModal() {
+            if (!isLoggedIn) {
+                alert('Vui lòng đăng nhập để đăng bán vật phẩm!');
+                openLogin();
+                return;
+            }
+            document.getElementById('sellItemModal').classList.remove('hidden');
+        }
+
+        function closeSellItemModal() {
+            document.getElementById('sellItemModal').classList.add('hidden');
+        }
+
+        function createNewTopic() {
+            const title = document.getElementById('topicTitle').value;
+            const category = document.getElementById('topicCategory').value;
+            const content = document.getElementById('topicContent').value;
+            
+            const newTopic = {
+                id: forumTopics.length + 1,
+                title: title,
+                category: category,
+                author: document.getElementById('username').textContent,
+                replies: 0,
+                lastReply: "Vừa xong",
+                level: Math.floor(Math.random() * 900) + 100,
+                pinned: false
+            };
+            
+            forumTopics.unshift(newTopic);
+            renderForumTopics();
+            closeNewTopicModal();
+            
+            document.getElementById('newTopicForm').reset();
+            alert('Đã tạo chủ đề thành công! 🚀');
+        }
+
+        function sellItem() {
+            const itemName = document.getElementById('itemName').value;
+            const itemPrice = document.getElementById('itemPrice').value;
+            const itemDescription = document.getElementById('itemDescription').value;
+            
+            const newItem = {
+                id: marketplaceItems.length + 1,
+                name: itemName,
+                price: parseInt(itemPrice),
+                seller: document.getElementById('username').textContent,
+                description: itemDescription,
+                rarity: "common"
+            };
+            
+            marketplaceItems.unshift(newItem);
+            renderMarketplace();
+            closeSellItemModal();
+            
+            document.getElementById('sellItemForm').reset();
+            alert('Đã đăng bán vật phẩm thành công! 💰');
+        }
+
+        function filterForum(category) {
+            currentForumFilter = category;
+            
+            document.querySelectorAll('.forum-filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-golden-ball', 'text-black');
+                btn.classList.add('bg-black', 'bg-opacity-50', 'text-white');
+            });
+            
+            event.target.classList.add('active', 'bg-golden-ball', 'text-black');
+            event.target.classList.remove('bg-black', 'bg-opacity-50', 'text-white');
+            
+            renderForumTopics();
+        }
+
+        function renderForumTopics() {
+            const container = document.getElementById('forumTopics');
+            const filteredTopics = currentForumFilter === 'all' 
+                ? forumTopics 
+                : forumTopics.filter(topic => topic.category === currentForumFilter);
+            
+            container.innerHTML = filteredTopics.map(topic => `
+                <div class="forum-card bg-black bg-opacity-50 rounded-xl p-6 hover:bg-opacity-70 transition-all">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                ${topic.pinned ? '<span class="text-golden-ball">📌</span>' : ''}
+                                <h3 class="text-lg font-bold text-white hover:text-golden-ball cursor-pointer">${topic.title}</h3>
+                            </div>
+                            <div class="flex items-center space-x-4 text-sm text-gray-400">
+                                <span>Bởi <span class="text-kamehameha-blue font-semibold">${topic.author}</span></span>
+                                <span>Cấp: <span class="text-golden-ball">${topic.level}</span></span>
+                                <span>${topic.replies} trả lời</span>
+                                <span>Cuối: ${topic.lastReply}</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl mb-2">${getCategoryEmoji(topic.category)}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderMarketplace() {
+            const container = document.getElementById('marketplaceItems');
+            
+            container.innerHTML = marketplaceItems.map(item => `
+                <div class="marketplace-item rounded-xl p-6">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-2">${getItemEmoji(item.rarity)}</div>
+                        <h3 class="text-lg font-bold text-white">${item.name}</h3>
+                        <div class="text-2xl font-bold text-golden-ball mt-2">
+                            ${item.price.toLocaleString()} 🪙
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">${item.description}</p>
+                    <div class="flex justify-between items-center text-sm text-gray-400 mb-4">
+                        <span>Người bán:</span>
+                        <span class="text-namek-green font-semibold">${item.seller}</span>
+                    </div>
+                    <button class="w-full bg-namek-green hover:bg-green-600 text-white py-2 rounded-full font-bold transition-colors">
+                        Mua Ngay
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryEmoji(category) {
+            const emojis = {
+                'guides': '📚',
+                'team': '👥',
+                'pvp': '⚔️',
+                'general': '💬',
+                'fanart': '🎨'
+            };
+            return emojis[category] || '💬';
+        }
+
+        function getItemEmoji(rarity) {
+            const emojis = {
+                'legendary': '🌟',
+                'epic': '💜',
+                'rare': '💙',
+                'common': '⚪'
+            };
+            return emojis[rarity] || '⚪';
+        }
+
+        // Initialize with home section
+        showSection('home');
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9922b6eff74aa3ee',t:'MTc2MTA3MDI1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
