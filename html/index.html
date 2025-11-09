@@ -161,28 +161,41 @@
             <div class="gradient-bg rounded-2xl p-8 mb-8 text-white">
                 <div class="flex flex-col md:flex-row items-center">
                     <div class="md:w-2/3 mb-6 md:mb-0">
-                        <h1 class="text-4xl md:text-5xl font-bold mb-4">Chào Mừng Bạn Đến Với
-                            <span class="text-yellow-300">MZ Hub</span>
+                        <h1 class="text-4xl md:text-5xl font-bold mb-4 typing-text title-text">
+                            Chào Mừng Bạn Đến Với <span class="text-yellow-300">MZ Hub</span>
                         </h1>
-                        <p class="text-xl mb-6 opacity-90">Nền tảng phát triển đa phương tiện tối ưu của bạn. Tạo, học
-                            hỏi và chia sẻ các trò chơi tương tác, khóa học và dự án phát triển trong một hệ sinh thái
-                            toàn diện.</p>
-                        <div class="flex flex-wrap gap-4">
+
+                        <p class="text-xl mb-6 opacity-90 typing-text subtitle-text">
+                            Nền tảng phát triển đa phương tiện tối ưu của bạn. Tạo, học hỏi và chia sẻ các trò chơi
+                            tương tác, khóa học và dự án phát triển trong một hệ sinh thái toàn diện.
+                        </p>
+
+                        <div class="flex flex-wrap gap-4 button-group">
                             <button onclick="showSection('courses')"
-                                class="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">Khám
-                                Phá Khóa Học</button>
+                                class="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors slide-in-left">
+                                Khám Phá Khóa Học
+                            </button>
                             <button onclick="showSection('games')"
-                                class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition-colors">Chơi
-                                Game</button>
+                                class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition-colors slide-in-right">
+                                Chơi Game
+                            </button>
                         </div>
                     </div>
-                    <div class="md:w-1/3 flex justify-center">
+                    <!-- <div class="md:w-1/3 flex justify-center">
                         <div class="w-48 h-48 bg-white bg-opacity-20 flex items-center justify-center rounded-2xl">
                             <div class="w-42 h-42 bg-white bg-opacity-30 flex items-center justify-center rounded-lg">
                                 <img src="/assets/icon/logobx.png" alt="logo" class="w-32 h-32 object-contain">
                             </div>
                         </div>
+                    </div> -->
+                    <div class="md:w-1/3 flex justify-center">
+                        <div class="logo-wrapper">
+                            <div class="logo-inner">
+                                <img src="/assets/icon/logobx.png" alt="logo" class="logo-img">
+                            </div>
+                        </div>
                     </div>
+
                 </div>
             </div>
 
@@ -268,6 +281,7 @@
                 </div>
             </div>
         </section>
+
 
         <!-- Phần Trang Quản Lý Admin -->
         <section id="admin-section" class="section-hidden fade-in">
@@ -420,45 +434,45 @@
         <!-- Phần Mini Games -->
         <section id="games-section" class="section-hidden fade-in">
             <!-- <div id="gamesSection" class="section-content hidden py-16"> -->
-                <div class="mb-8">
-                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Bộ Sưu Tập Mini Game</h1>
-                    <p class="text-gray-600">Các trò chơi tương tác được xây dựng bằng công nghệ web hiện đại</p>
-                </div>
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Bộ Sưu Tập Mini Game</h1>
+                <p class="text-gray-600">Các trò chơi tương tác được xây dựng bằng công nghệ web hiện đại</p>
+            </div>
 
-                <!-- Danh Mục Game -->
-                <div class="mb-8">
-                    <div class="flex flex-wrap gap-4">
-                        <button onclick="filterGames('all', this)"
-                            class="game-filter-btn px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-blue-300 transition-colors">
-                            Tất Cả Game
-                        </button>
-                        <button onclick="filterGames('puzzle', this)"
-                            class="game-filter-btn px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-blue-300 transition-colors">
-                            Giải Đố
-                        </button>
-                        <button onclick="filterGames('arcade', this)"
-                            class="game-filter-btn px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-blue-300 transition-colors">
-                            Arcade
-                        </button>
-                        <button onclick="filterGames('reaction', this)"
-                            class="game-filter-btn px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-blue-300 transition-colors">
-                            Phản Xạ
-                        </button>
-                        <button onclick="filterGames('strategy', this)"
-                            class="game-filter-btn px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-blue-300 transition-colors">
-                            Chiến Thuật
-                        </button>
-                        <button onclick="filterGames('skill', this)"
-                            class="game-filter-btn px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-blue-300 transition-colors">
-                            Kỹ Năng
-                        </button>
-                    </div>
+            <!-- Danh Mục Game -->
+            <div class="mb-8">
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="filterGames('all', this)"
+                        class="game-filter-btn px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-blue-300 transition-colors">
+                        Tất Cả Game
+                    </button>
+                    <button onclick="filterGames('puzzle', this)"
+                        class="game-filter-btn px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-blue-300 transition-colors">
+                        Giải Đố
+                    </button>
+                    <button onclick="filterGames('arcade', this)"
+                        class="game-filter-btn px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-blue-300 transition-colors">
+                        Arcade
+                    </button>
+                    <button onclick="filterGames('reaction', this)"
+                        class="game-filter-btn px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-blue-300 transition-colors">
+                        Phản Xạ
+                    </button>
+                    <button onclick="filterGames('strategy', this)"
+                        class="game-filter-btn px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-blue-300 transition-colors">
+                        Chiến Thuật
+                    </button>
+                    <button onclick="filterGames('skill', this)"
+                        class="game-filter-btn px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-blue-300 transition-colors">
+                        Kỹ Năng
+                    </button>
                 </div>
+            </div>
 
-                <div id="gamesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                    <!-- Games will be populated by JavaScript -->
-                </div>
-                <!-- <div class="game-grid">
+            <div id="gamesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Games will be populated by JavaScript -->
+            </div>
+            <!-- <div class="game-grid">
                 <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
                     <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
                         <span class="text-6xl">🐍</span>
@@ -571,26 +585,28 @@
         <section id="playgame-section" class="section-hidden fade-in">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex justify-between items-center mb-8">
-                    <button onclick="showSection('games')" class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full transition-colors">
+                    <button onclick="showSection('games')"
+                        class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full transition-colors">
                         ← Quay Lại Game
                     </button>
                     <div id="gameScore" class="text-2xl font-bold text-game-purple">Điểm: 0</div>
                 </div>
-                
+
                 <div id="gameArea" class="bg-card-bg rounded-2xl p-8 border border-game-purple border-opacity-30">
-                    
+
                 </div>
             </div>
-            
+
         </section>
 
-         <!-- Leaderboard Section -->
+        <!-- Leaderboard Section -->
         <section id="leaderboardSection" class="section-hidden fade-in">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-bold text-center mb-12 bg-gradient-to-r from-game-purple to-game-pink bg-clip-text text-transparent">
+                <h2
+                    class="text-4xl font-bold text-center mb-12 bg-gradient-to-r from-game-purple to-game-pink bg-clip-text text-transparent">
                     🏆 Bảng Xếp Hạng
                 </h2>
-                
+
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <div class="bg-card-bg rounded-2xl p-6 border border-game-purple border-opacity-30">
                         <h3 class="text-2xl font-bold mb-6 text-game-purple">🎯 Top Người Chơi</h3>
@@ -598,7 +614,7 @@
                             <!-- Leaderboard entries will be populated by JavaScript -->
                         </div>
                     </div>
-                    
+
                     <div class="bg-card-bg rounded-2xl p-6 border border-game-pink border-opacity-30">
                         <h3 class="text-2xl font-bold mb-6 text-game-pink">🎮 Kỷ Lục Game</h3>
                         <div id="gameRecords" class="space-y-4">
@@ -1007,6 +1023,120 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Tham gia cộng đồng -->
+            <section id="ket-noi" class="py-12 sm:py-20 bg-gray-50">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                    <div class="text-center mb-12 sm:mb-16 fade-in">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">Tham Gia Cộng Đồng</h2>
+                        <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
+                            Kết nối với cộng đồng sáng tạo và cập nhật những dự án, khóa học mới nhất
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
+                        <!-- YouTube -->
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+                            class="social-icon bg-red-50 hover:bg-red-100 p-4 sm:p-6 rounded-2xl text-center group">
+                            <svg class="w-10 h-10 sm:w-12 sm:h-12 text-red-600 mx-auto mb-2 sm:mb-3" fill="currentColor"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                            <span
+                                class="text-xs sm:text-sm font-semibold text-gray-700 group-hover:text-red-600">YouTube</span>
+                        </a>
+
+                        <!-- Discord -->
+                        <a href="https://discord.com" target="_blank" rel="noopener noreferrer"
+                            class="social-icon bg-indigo-50 hover:bg-indigo-100 p-4 sm:p-6 rounded-2xl text-center group">
+                            <svg class="w-10 h-10 sm:w-12 sm:h-12 text-indigo-600 mx-auto mb-2 sm:mb-3"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419-.0190 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9460 2.4189-2.1568 2.4189Z" />
+                            </svg>
+                            <span
+                                class="text-xs sm:text-sm font-semibold text-gray-700 group-hover:text-indigo-600">Discord</span>
+                        </a>
+
+                        <!-- TikTok -->
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"
+                            class="social-icon bg-gray-50 hover:bg-gray-100 p-4 sm:p-6 rounded-2xl text-center group">
+                            <svg class="w-10 h-10 sm:w-12 sm:h-12 text-gray-800 mx-auto mb-2 sm:mb-3"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+                            </svg>
+                            <span
+                                class="text-xs sm:text-sm font-semibold text-gray-700 group-hover:text-gray-800">TikTok</span>
+                        </a>
+
+                        <!-- zalo -->
+                        <a href="https://zalo.me" target="_blank" rel="noopener noreferrer"
+                            class="social-icon bg-blue-50 hover:bg-blue-100 p-4 sm:p-6 rounded-2xl text-center group">
+                            <svg class="w-10 h-10 sm:w-12 sm:h-12 text-blue-500 mx-auto mb-2 sm:mb-3"
+                                viewBox="0 0 48 48" fill="currentColor">
+                                <circle cx="24" cy="24" r="22" fill="currentColor" />
+                                <text x="18" y="31" font-size="18" font-weight="bold" fill="white"
+                                    font-family="Arial, sans-serif"> Z</text>
+                            </svg>
+                            <span class="text-xs sm:text-sm font-semibold text-gray-700 group-hover:text-blue-500">
+                                Zalo
+                            </span>
+                        </a>
+
+                        <!-- Gmail -->
+                        <a href="mailto:luongnguyenmen@gmail.com"
+                            class="social-icon bg-red-50 hover:bg-red-100 p-4 sm:p-6 rounded-2xl text-center group">
+                            <svg class="w-10 h-10 sm:w-12 sm:h-12 text-red-600 mx-auto mb-2 sm:mb-3" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span
+                                class="text-xs sm:text-sm font-semibold text-gray-700 group-hover:text-red-600">Gmail</span>
+                        </a>
+
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                            class="social-icon bg-blue-50 hover:bg-blue-100 p-4 sm:p-6 rounded-2xl text-center group">
+                            <svg class="w-10 h-10 sm:w-12 sm:h-12 text-blue-600 mx-auto mb-2 sm:mb-3"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M22.676 0H1.326C.593 0 0 .593 0 1.326v21.348C0 23.407.593 24 1.326 24h11.49v-9.294H9.692v-3.622h3.124V8.413c0-3.1 1.893-4.788 4.658-4.788 1.325 0 2.463.099 2.794.143v3.24h-1.918c-1.506 0-1.798.716-1.798 1.767v2.317h3.595l-.468 3.622h-3.127V24h6.127C23.407 24 24 23.407 24 22.674V1.326C24 .593 23.407 0 22.676 0z" />
+                            </svg>
+                            <span class="text-xs sm:text-sm font-semibold text-gray-700 group-hover:text-blue-600">
+                                Facebook
+                            </span>
+                        </a>
+
+
+                        <!-- LinkedIn -->
+                        <!-- <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+                    class="social-icon bg-blue-50 hover:bg-blue-100 p-4 sm:p-6 rounded-2xl text-center group">
+                    <svg class="w-10 h-10 sm:w-12 sm:h-12 text-blue-600 mx-auto mb-2 sm:mb-3" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                    <span
+                        class="text-xs sm:text-sm font-semibold text-gray-700 group-hover:text-blue-600">LinkedIn</span>
+                </a> -->
+
+                        <!-- Instagram -->
+                        <!-- <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                    class="social-icon bg-pink-50 hover:bg-pink-100 p-4 sm:p-6 rounded-2xl text-center group">
+                    <svg class="w-10 h-10 sm:w-12 sm:h-12 text-pink-600 mx-auto mb-2 sm:mb-3" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.097.118.112.221.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.748-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z.017-.001z" />
+                    </svg>
+                    <span
+                        class="text-xs sm:text-sm font-semibold text-gray-700 group-hover:text-pink-600">Instagram</span>
+                </a> -->
+                    </div>
+                </div>
+            </section>
+
         </section>
     </main>
 
@@ -1019,6 +1149,48 @@
         </div>
     </div>
 
+    <footer class="bg-gray-800 text-white py-8 sm:py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <div
+                        class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <!-- <span class="text-white font-bold text-lg">MT</span> -->
+                        <img src="/assets/icon/logo2.png" alt="logo">
+                    </div>
+                    <span class="font-semibold text-lg sm:text-xl">MZ Hub</span>
+                </div>
+
+                <div class="flex space-x-4 sm:space-x-6">
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+                        class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                    </a>
+                    <a href="https://discord.com" target="_blank" rel="noopener noreferrer"
+                        class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419-.0190 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9460 2.4189-2.1568 2.4189Z" />
+                        </svg>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"
+                        class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; MZ Hub. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
 
     <script src="/assets/js/main.js"></script>
 </body>
