@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="vi">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Hub - Nền Tảng Đa Tiện Ích</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            line-height: 1.6;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        .app-wrapper {
+            width: 100%;
+            min-height: 100%;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            background: #0a0a0f;
+            transition: background 0.5s ease;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+            transition: all 0.5s ease;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            bottom: -250px;
+            right: -250px;
+            animation-delay: -10s;
+        }
+
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(100px, -100px) scale(1.1); }
+            66% { transform: translate(-100px, 100px) scale(0.9); }
+        }
+
+        /* Light Mode */
+        body.light-mode {
+            background: #f5f7fa;
+            color: #1a1a1a;
+        }
+
+        body.light-mode .animated-bg {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f5f3ff 100%);
+        }
+
+        body.light-mode nav {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        body.light-mode .nav-links a,
+        body.light-mode .logo {
+            color: #1a1a1a;
+        }
+
+        body.light-mode .feature-card,
+        body.light-mode .source-card,
+        body.light-mode .game-card,
+        body.light-mode .social-card {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: #1a1a1a;
+        }
+
+        body.light-mode .feature-card p,
+        body.light-mode .source-desc,
+        body.light-mode .social-content {
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        body.light-mode .hero-content h1 {
+            background: linear-gradient(135deg, #1a1a1a 0%, #667eea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.light-mode .hero-content p,
+        body.light-mode .source-header p {
+            color: rgba(0, 0, 0, 0.7) !important;
+        }
+
+        body.light-mode .mobile-nav {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        body.light-mode .mobile-nav-links a {
+            color: #1a1a1a;
+        }
+
+        body.light-mode .mobile-bottom-nav {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        body.light-mode .bottom-nav-item {
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        body.light-mode .auth-modal {
+            background: rgba(255, 255, 255, 0.95);
+            color: #1a1a1a;
+        }
+
+        body.light-mode .form-group input,
+        body.light-mode .search-box,
+        body.light-mode .filter-select {
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #1a1a1a;
+        }
+
+        body.light-mode .close-modal,
+        body.light-mode .form-group label {
+            color: #1a1a1a;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: #ffffff;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(20deg);
+            box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background 0.3s ease;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+            cursor: pointer;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+        }
+
+        .btn-outline:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            padding: 80px 30px;
+            transition: right 0.3s ease;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mobile-nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        /* Content */
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            padding-top: 80px;
+        }
+
+        .page-container {
+            display: none;
+            opacity: 0;
+        }
+
+        .page-container.active {
+            display: block;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #667eea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 16px 40px;
+            font-size: 18px;
+            border-radius: 30px;
+        }
+
+        /* Features */
+        .features-section {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Source Page */
+        .source-header {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .source-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .source-header p {
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-filter-bar {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        .filter-select {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .source-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .source-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .source-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .source-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+
+        .source-info {
+            padding: 25px;
+        }
+
+        .source-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .source-desc {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+        }
+
+        .source-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            padding: 5px 12px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 20px;
+            font-size: 12px;
+            color: #667eea;
+        }
+
+        .source-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        /* Game Cards */
+        .game-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: rotateY(10deg) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .game-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .game-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .game-stats {
+            margin-top: auto;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        /* Social Cards */
+        .social-masonry {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+            columns: 4;
+            column-gap: 30px;
+        }
+
+        .social-card {
+            break-inside: avoid;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .social-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .social-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .social-platform {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .social-followers {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        .social-content {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .social-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 10px;
+            background: rgba(102, 126, 234, 0.2);
+            border: none;
+            border-radius: 10px;
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: rgba(102, 126, 234, 0.4);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .auth-modal {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 50px;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .auth-tab.active {
+            color: #ffffff;
+        }
+
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 15px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Mobile Bottom Nav */
+        .mobile-bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .bottom-nav-items {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .bottom-nav-item.active {
+            color: #667eea;
+        }
+
+        .bottom-nav-item span:first-child {
+            font-size: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; }
+            .nav-links, .auth-buttons { display: none; }
+            .mobile-menu-btn { display: block; }
+            .mobile-nav { display: block; }
+            .mobile-bottom-nav { display: block; }
+            .hero-content h1 { font-size: 36px; }
+            .section-title, .source-header h1 { font-size: 32px; }
+            .features-grid, .source-grid { grid-template-columns: 1fr; }
+            .social-masonry { columns: 2; }
+            .content-wrapper { padding-bottom: 80px; }
+            .theme-toggle { bottom: 80px; right: 20px; width: 50px; height: 50px; font-size: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 28px; }
+            .social-masonry { columns: 1; }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-wrapper">
+   <div class="animated-bg">
+    <div id="particles-js"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+   </div>
+   <nav>
+    <div class="nav-content">
+     <div class="logo" id="site-title" onclick="navigateToPage('home')">
+      Media Hub
+     </div>
+     <div class="nav-links"><a onclick="navigateToPage('home')">Trang chủ</a> <a onclick="navigateToPage('source')">Mã nguồn</a> <a onclick="navigateToPage('games')">Game</a> <a onclick="navigateToPage('social')">Mạng xã hội</a>
+     </div>
+     <div class="auth-buttons"><button class="btn btn-outline" id="login-btn">Đăng nhập</button> <button class="btn btn-primary" id="register-btn">Đăng ký</button>
+     </div><button class="mobile-menu-btn" id="mobile-menu-toggle">☰</button>
+    </div>
+   </nav>
+   <div class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav-links"><a onclick="navigateToPage('home'); closeMobileMenu();">🏠 Trang chủ</a> <a onclick="navigateToPage('source'); closeMobileMenu();">💻 Mã nguồn</a> <a onclick="navigateToPage('games'); closeMobileMenu();">🎮 Game</a> <a onclick="navigateToPage('social'); closeMobileMenu();">📱 Mạng xã hội</a> <a onclick="openModal('login'); closeMobileMenu();">🔐 Đăng nhập</a>
+    </div>
+   </div>
+   <div class="content-wrapper"><!-- Home Page -->
+    <div class="page-container active" id="page-home">
+     <section class="hero-section">
+      <div class="hero-content">
+       <h1 id="hero-title">Nền Tảng Đa Tiện Ích</h1>
+       <p id="hero-subtitle">Mã nguồn, tài khoản game, mạng xã hội - Tất cả trong một nơi với giao diện hiện đại và trải nghiệm mượt mà</p>
+       <div class="hero-buttons"><button class="btn btn-primary btn-large" id="cta-button" onclick="navigateToPage('source')">Khám phá ngay</button> <button class="btn btn-outline btn-large">Tìm hiểu thêm</button>
+       </div>
+      </div>
+     </section>
+     <section class="features-section">
+      <h2 class="section-title">Tính Năng Nổi Bật</h2>
+      <div class="features-grid">
+       <div class="feature-card">
+        <div class="feature-icon">
+         💻
+        </div>
+        <h3>Source Codes</h3>
+        <p>Thư viện mã nguồn chất lượng cao với bộ lọc thông minh</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         🎮
+        </div>
+        <h3>Game Accounts</h3>
+        <p>Tài khoản game đa dạng với animation độc đáo</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         📱
+        </div>
+        <h3>Social Accounts</h3>
+        <p>Tài khoản mạng xã hội được trình bày đẹp mắt</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         🔒
+        </div>
+        <h3>Bảo mật cao</h3>
+        <p>Hệ thống đăng nhập an toàn và mã hóa dữ liệu</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         📊
+        </div>
+        <h3>Dashboard</h3>
+        <p>Quản lý chuyên nghiệp với biểu đồ thống kê động</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         ⚡
+        </div>
+        <h3>Hiệu suất cao</h3>
+        <p>Tối ưu hoàn hảo cho mọi thiết bị</p>
+       </div>
+      </div>
+     </section>
+    </div><!-- Source Codes Page -->
+    <div class="page-container" id="page-source">
+     <div class="source-header">
+      <h1>Mã Nguồn Chất Lượng</h1>
+      <p>Thư viện mã nguồn đa dạng từ website, app đến game</p>
+     </div>
+     <div class="search-filter-bar"><input type="text" class="search-box" placeholder="🔍 Tìm kiếm mã nguồn..." id="source-search"> <select class="filter-select" id="source-filter"> <option value="all">Tất cả</option> <option value="web">Website</option> <option value="app">Mobile App</option> <option value="game">Game</option> </select>
+     </div>
+     <div class="source-grid" id="source-grid"></div>
+    </div><!-- Game Accounts Page -->
+    <div class="page-container" id="page-games">
+     <div class="source-header">
+      <h1>Tài Khoản Game</h1>
+      <p>Tài khoản game hot với rank cao và giá tốt</p>
+     </div>
+     <div class="source-grid" id="games-grid"></div>
+    </div><!-- Social Accounts Page -->
+    <div class="page-container" id="page-social">
+     <div class="source-header">
+      <h1>Tài Khoản Mạng Xã Hội</h1>
+      <p>Tài khoản social chất lượng với follower thật</p>
+     </div>
+     <div class="social-masonry" id="social-grid"></div>
+    </div>
+   </div>
+   <div class="modal-overlay" id="auth-modal">
+    <div class="auth-modal"><button class="close-modal" id="close-modal">×</button>
+     <div class="auth-tabs"><button class="auth-tab active" onclick="switchTab('login')">Đăng nhập</button> <button class="auth-tab" onclick="switchTab('register')">Đăng ký</button>
+     </div>
+     <form class="auth-form active" id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group"><label for="login-email">Email</label> <input type="email" id="login-email" placeholder="example@email.com" required>
+      </div>
+      <div class="form-group"><label for="login-password">Mật khẩu</label> <input type="password" id="login-password" placeholder="••••••••" required>
+      </div><button type="submit" class="submit-btn">Đăng nhập</button>
+     </form>
+     <form class="auth-form" id="register-form" onsubmit="handleRegister(event)">
+      <div class="form-group"><label for="register-name">Họ và tên</label> <input type="text" id="register-name" placeholder="Nguyễn Văn A" required>
+      </div>
+      <div class="form-group"><label for="register-email">Email</label> <input type="email" id="register-email" placeholder="example@email.com" required>
+      </div>
+      <div class="form-group"><label for="register-password">Mật khẩu</label> <input type="password" id="register-password" placeholder="••••••••" required>
+      </div><button type="submit" class="submit-btn">Đăng ký</button>
+     </form>
+    </div>
+   </div>
+   <div class="mobile-bottom-nav">
+    <div class="bottom-nav-items">
+     <div class="bottom-nav-item active" onclick="navigateToPage('home')"><span>🏠</span> <span>Trang chủ</span>
+     </div>
+     <div class="bottom-nav-item" onclick="navigateToPage('source')"><span>💻</span> <span>Mã nguồn</span>
+     </div>
+     <div class="bottom-nav-item" onclick="navigateToPage('games')"><span>🎮</span> <span>Game</span>
+     </div>
+     <div class="bottom-nav-item" onclick="navigateToPage('social')"><span>📱</span> <span>Social</span>
+     </div>
+     <div class="bottom-nav-item" onclick="openModal('login')"><span>👤</span> <span>Hồ sơ</span>
+     </div>
+    </div>
+   </div><button class="theme-toggle" id="theme-toggle">🌙</button>
+  </div>
+  <script>
+        const defaultConfig = {
+            site_title: 'Media Hub',
+            hero_title: 'Nền Tảng Đa Tiện Ích',
+            hero_subtitle: 'Mã nguồn, tài khoản game, mạng xã hội - Tất cả trong một nơi với giao diện hiện đại và trải nghiệm mượt mà',
+            cta_button: 'Khám phá ngay',
+            login_text: 'Đăng nhập',
+            register_text: 'Đăng ký'
+        };
+
+        async function onConfigChange(config) {
+            document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+            document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('cta-button').textContent = config.cta_button || defaultConfig.cta_button;
+            document.getElementById('login-btn').textContent = config.login_text || defaultConfig.login_text;
+            document.getElementById('register-btn').textContent = config.register_text || defaultConfig.register_text;
+        }
+
+        function mapToCapabilities() {
+            return { recolorables: [], borderables: [], fontEditable: undefined, fontSizeable: undefined };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ['site_title', config.site_title || defaultConfig.site_title],
+                ['hero_title', config.hero_title || defaultConfig.hero_title],
+                ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+                ['cta_button', config.cta_button || defaultConfig.cta_button],
+                ['login_text', config.login_text || defaultConfig.login_text],
+                ['register_text', config.register_text || defaultConfig.register_text]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({ defaultConfig, onConfigChange, mapToCapabilities, mapToEditPanelValues });
+        }
+
+        // Particles.js
+        if (window.particlesJS) {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: '#667eea' },
+                    shape: { type: 'circle' },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: { enable: true, distance: 150, color: '#667eea', opacity: 0.4, width: 1 },
+                    move: { enable: true, speed: 2, direction: 'none', out_mode: 'out' }
+                },
+                interactivity: {
+                    events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' } },
+                    modes: { repulse: { distance: 100 }, push: { particles_nb: 4 } }
+                }
+            });
+        }
+
+        let currentPage = 'home';
+
+        function navigateToPage(pageName) {
+            document.querySelectorAll('.page-container').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${pageName}`).classList.add('active');
+            currentPage = pageName;
+            
+            document.querySelectorAll('.bottom-nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.bottom-nav-item')[['home','source','games','social'].indexOf(pageName)].classList.add('active');
+            
+            if (pageName === 'source') loadSourceCodes();
+            if (pageName === 'games') loadGames();
+            if (pageName === 'social') loadSocialAccounts();
+            
+            window.scrollTo(0, 0);
+        }
+
+        function loadSourceCodes() {
+            const grid = document.getElementById('source-grid');
+            if (grid.children.length > 0) return;
+            
+            const sources = [
+                { title: 'E-Commerce Pro', desc: 'Website thương mại điện tử full tính năng', tags: ['React', 'Node.js'], price: '5.000.000đ', icon: '🛒', type: 'web' },
+                { title: 'Social Network App', desc: 'Mạng xã hội mobile hoàn chỉnh', tags: ['React Native'], price: '8.000.000đ', icon: '📱', type: 'app' },
+                { title: 'Game RPG Engine', desc: 'Engine game nhập vai 2D', tags: ['Unity', 'C#'], price: '12.000.000đ', icon: '🎮', type: 'game' },
+                { title: 'Admin Dashboard', desc: 'Bảng điều khiển quản trị đẹp mắt', tags: ['Vue.js'], price: '3.500.000đ', icon: '📊', type: 'web' },
+                { title: 'Food Delivery App', desc: 'App giao đồ ăn với tracking', tags: ['Flutter'], price: '9.500.000đ', icon: '🍕', type: 'app' },
+                { title: 'Blog CMS', desc: 'Hệ thống quản lý blog hiện đại', tags: ['Next.js'], price: '4.000.000đ', icon: '✍️', type: 'web' }
+            ];
+            
+            sources.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'source-card';
+                card.dataset.type = s.type;
+                card.innerHTML = `
+                    <div class="source-thumbnail">${s.icon}</div>
+                    <div class="source-info">
+                        <div class="source-title">${s.title}</div>
+                        <div class="source-desc">${s.desc}</div>
+                        <div class="source-tags">${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+                        <div class="source-price">${s.price}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            document.getElementById('source-search').oninput = filterSources;
+            document.getElementById('source-filter').onchange = filterSources;
+        }
+
+        function filterSources() {
+            const search = document.getElementById('source-search').value.toLowerCase();
+            const filter = document.getElementById('source-filter').value;
+            
+            document.querySelectorAll('.source-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                const type = card.dataset.type;
+                const show = (text.includes(search) || !search) && (filter === 'all' || type === filter);
+                card.style.display = show ? 'block' : 'none';
+            });
+        }
+
+        function loadGames() {
+            const grid = document.getElementById('games-grid');
+            if (grid.children.length > 0) return;
+            
+            const games = [
+                { name: 'Liên Quân Mobile', icon: '⚔️', rank: 'Cao Thủ', level: 85, gems: '15.000', price: '2.500.000đ' },
+                { name: 'PUBG Mobile', icon: '🎯', rank: 'Ace', level: 72, gems: '8.500', price: '3.200.000đ' },
+                { name: 'Free Fire', icon: '🔥', rank: 'Heroic', level: 68, gems: '12.000', price: '1.800.000đ' },
+                { name: 'Mobile Legends', icon: '🛡️', rank: 'Mythic', level: 90, gems: '20.000', price: '4.500.000đ' },
+                { name: 'Genshin Impact', icon: '✨', rank: 'AR 55', level: 55, gems: '25.000', price: '5.800.000đ' },
+                { name: 'Clash Royale', icon: '👑', rank: 'Master', level: 13, gems: '18.000', price: '2.100.000đ' }
+            ];
+            
+            games.forEach(g => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div class="game-icon">${g.icon}</div>
+                    <div class="game-name">${g.name}</div>
+                    <div class="game-stats">
+                        <div class="stat-item"><span class="stat-label">Rank</span><span class="stat-value">${g.rank}</span></div>
+                        <div class="stat-item"><span class="stat-label">Level</span><span class="stat-value">${g.level}</span></div>
+                        <div class="stat-item"><span class="stat-label">Gems</span><span class="stat-value">${g.gems}</span></div>
+                        <div class="stat-item"><span class="stat-label">Giá</span><span class="stat-value">${g.price}</span></div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function loadSocialAccounts() {
+            const grid = document.getElementById('social-grid');
+            if (grid.children.length > 0) return;
+            
+            const socials = [
+                { platform: 'TikTok', icon: '🎵', followers: '250K', content: 'Tài khoản TikTok verified với engagement cao', price: '15.000.000đ' },
+                { platform: 'Instagram', icon: '📷', followers: '180K', content: 'Instagram business account, niche lifestyle', price: '12.500.000đ' },
+                { platform: 'YouTube', icon: '📺', followers: '500K', content: 'Kênh YouTube monetized, nội dung công nghệ', price: '45.000.000đ' },
+                { platform: 'Facebook', icon: '👍', followers: '320K', content: 'Fanpage Facebook verified, niche thời trang', price: '18.000.000đ' },
+                { platform: 'Twitter', icon: '🐦', followers: '95K', content: 'Twitter verified account, niche crypto', price: '8.500.000đ' },
+                { platform: 'Telegram', icon: '✈️', followers: '150K', content: 'Telegram channel về tài chính và đầu tư', price: '10.000.000đ' }
+            ];
+            
+            socials.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'social-card';
+                card.innerHTML = `
+                    <div class="social-header">
+                        <div class="social-avatar">${s.icon}</div>
+                        <div>
+                            <div class="social-platform">${s.platform}</div>
+                            <div class="social-followers">${s.followers} followers</div>
+                        </div>
+                    </div>
+                    <div class="social-content">${s.content}</div>
+                    <div style="font-size: 20px; font-weight: 700; color: #667eea; margin-bottom: 15px;">${s.price}</div>
+                    <div class="social-actions">
+                        <button class="social-btn">Xem chi tiết</button>
+                        <button class="social-btn">Liên hệ</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Theme toggle
+        document.getElementById('theme-toggle').onclick = function() {
+            document.body.classList.toggle('light-mode');
+            this.textContent = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
+        };
+
+        // Modal
+        function openModal(tab) {
+            document.getElementById('auth-modal').classList.add('active');
+            switchTab(tab);
+        }
+
+        function closeModal() {
+            document.getElementById('auth-modal').classList.remove('active');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(`${tab}-form`).classList.add('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            showToast('Đăng nhập thành công!');
+            closeModal();
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            showToast('Đăng ký thành công!');
+            closeModal();
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.textContent = msg;
+            toast.style.cssText = 'position:fixed;top:100px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:15px 30px;border-radius:10px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,0.3)';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-nav').classList.remove('active');
+        }
+
+        document.getElementById('login-btn').onclick = () => openModal('login');
+        document.getElementById('register-btn').onclick = () => openModal('register');
+        document.getElementById('close-modal').onclick = closeModal;
+        document.getElementById('mobile-menu-toggle').onclick = () => document.getElementById('mobile-nav').classList.toggle('active');
+        document.getElementById('auth-modal').onclick = (e) => { if (e.target.id === 'auth-modal') closeModal(); };
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a524b4d62d2fcff',t:'MTc2NDI1MzUxOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,3053 @@
+<!doctype html>
+<html lang="vi">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Hub - Premium Digital Marketplace</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: #ffffff;
+      overflow-x: hidden;
+      min-height: 100%;
+    }
+    
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    .app-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 12, 41, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1.2rem 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+    
+    nav.scrolled {
+      padding: 0.8rem 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .nav-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    
+    /* Theme Controls */
+    .theme-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .auth-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 50px;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .auth-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+    
+    .auth-icon {
+      font-size: 1.1rem;
+    }
+    
+    .auth-text {
+      font-size: 0.95rem;
+    }
+    
+    .theme-toggle {
+      position: relative;
+      width: 60px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .theme-toggle-slider {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+    
+    .theme-toggle.light .theme-toggle-slider {
+      left: calc(100% - 25px);
+    }
+    
+    .color-picker-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .color-picker-btn:hover {
+      transform: scale(1.1);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .color-picker-btn::before {
+      content: '🎨';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.2rem;
+    }
+    
+    /* Color Picker Panel */
+    .color-picker-panel {
+      position: fixed;
+      top: 80px;
+      right: 2rem;
+      background: rgba(15, 12, 41, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      z-index: 9998;
+      min-width: 320px;
+      transform: translateY(-20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    
+    .color-picker-panel.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+    
+    .color-picker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .color-picker-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .color-picker-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .color-picker-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+    
+    .color-option {
+      margin-bottom: 1.5rem;
+    }
+    
+    .color-option-label {
+      display: block;
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 500;
+    }
+    
+    .color-input-wrapper {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+    }
+    
+    .color-input {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    
+    .color-input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    
+    .color-preview {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .color-preview:hover {
+      transform: scale(1.1);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .color-presets {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .color-presets-title {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 1rem;
+    }
+    
+    .preset-colors {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.8rem;
+    }
+    
+    .preset-color {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .preset-color:hover {
+      transform: scale(1.15);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+    
+    /* Light Mode Styles */
+    body.light-mode {
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2, #e0e7ef);
+      color: #1a1a2e;
+    }
+    
+    body.light-mode nav {
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    body.light-mode .logo {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    body.light-mode .nav-links a {
+      color: rgba(26, 26, 46, 0.8);
+    }
+    
+    body.light-mode .nav-links a:hover {
+      color: #1a1a2e;
+    }
+    
+    body.light-mode .hero h1 {
+      background: linear-gradient(135deg, #1a1a2e 0%, #667eea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    body.light-mode .hero p {
+      color: rgba(26, 26, 46, 0.75);
+    }
+    
+    body.light-mode .features h2,
+    body.light-mode .page-title {
+      background: linear-gradient(135deg, #1a1a2e 0%, #667eea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    body.light-mode .feature-card,
+    body.light-mode .product-card,
+    body.light-mode .flip-card-front,
+    body.light-mode .flip-card-back,
+    body.light-mode .social-card {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #1a1a2e;
+    }
+    
+    body.light-mode .feature-card:hover,
+    body.light-mode .product-card:hover,
+    body.light-mode .social-card:hover {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+    }
+    
+    body.light-mode .feature-card p,
+    body.light-mode .product-desc,
+    body.light-mode .account-stats,
+    body.light-mode .stat-label {
+      color: rgba(26, 26, 46, 0.7);
+    }
+    
+    body.light-mode .search-input {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #1a1a2e;
+    }
+    
+    body.light-mode .search-input::placeholder {
+      color: rgba(26, 26, 46, 0.5);
+    }
+    
+    body.light-mode .filter-tag,
+    body.light-mode .filter-tag-game,
+    body.light-mode .filter-tag-social,
+    body.light-mode .filter-tag-mobile {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: rgba(26, 26, 46, 0.8);
+    }
+    
+    body.light-mode .filter-tag:hover,
+    body.light-mode .filter-tag-game:hover,
+    body.light-mode .filter-tag-social:hover,
+    body.light-mode .filter-tag-mobile:hover {
+      background: rgba(102, 126, 234, 0.15);
+      border-color: #667eea;
+    }
+    
+    body.light-mode .color-picker-panel {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #1a1a2e;
+    }
+    
+    body.light-mode .color-input {
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #1a1a2e;
+    }
+    
+    body.light-mode .modal-content {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #1a1a2e;
+    }
+    
+    body.light-mode .modal-body {
+      color: rgba(26, 26, 46, 0.85);
+    }
+    
+    body.light-mode .account-details li {
+      color: rgba(26, 26, 46, 0.85);
+    }
+    
+    body.light-mode .social-info p {
+      color: rgba(26, 26, 46, 0.75);
+    }
+    
+    body.light-mode #particles-js {
+      opacity: 0.4;
+    }
+    
+    body.light-mode .orb {
+      opacity: 0.15;
+    }
+    
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      transition: color 0.3s ease;
+      padding: 0.5rem 0;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    
+    /* Hero Section */
+    .hero {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+    }
+    
+    .hero-content {
+      max-width: 900px;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 0%, #a8b8ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -2px;
+    }
+    
+    .hero p {
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 3rem;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+    }
+    
+    .cta-button:hover::before {
+      left: 100%;
+    }
+    
+    /* Features Grid */
+    .features {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .features h2 {
+      text-align: center;
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 4rem;
+      background: linear-gradient(135deg, #ffffff 0%, #a8b8ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      transition: all 0.4s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+      border-color: rgba(102, 126, 234, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    
+    .feature-card p {
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+    
+    /* Floating Orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .orb1 {
+      width: 400px;
+      height: 400px;
+      background: #667eea;
+      top: 10%;
+      left: 5%;
+      animation: float 20s ease-in-out infinite;
+    }
+    
+    .orb2 {
+      width: 350px;
+      height: 350px;
+      background: #764ba2;
+      bottom: 10%;
+      right: 10%;
+      animation: float 15s ease-in-out infinite reverse;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(50px, 50px); }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1.5rem;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+        letter-spacing: -1px;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .features h2 {
+        font-size: 2rem;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 1.4rem;
+      }
+      
+      .nav-links {
+        display: none;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .cta-button {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+      }
+    }
+    
+    /* Page Sections */
+    .page-section {
+      min-height: 100%;
+      padding: 8rem 2rem 4rem;
+    }
+    
+    .page-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .page-title {
+      font-size: 3rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(135deg, #ffffff 0%, #a8b8ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      align-items: center;
+    }
+    
+    .search-input {
+      width: 100%;
+      max-width: 500px;
+      padding: 1rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      color: #ffffff;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .search-input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    
+    .filter-tag, .filter-tag-game, .filter-tag-social, .filter-tag-mobile {
+      padding: 0.6rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 25px;
+      color: rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    
+    .filter-tag:hover, .filter-tag-game:hover, .filter-tag-social:hover, .filter-tag-mobile:hover {
+      background: rgba(102, 126, 234, 0.2);
+      border-color: #667eea;
+      transform: translateY(-2px);
+    }
+    
+    .filter-tag.active, .filter-tag-game.active, .filter-tag-social.active, .filter-tag-mobile.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .product-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      opacity: 1;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+      border-color: rgba(102, 126, 234, 0.5);
+    }
+    
+    .product-image {
+      font-size: 4rem;
+      padding: 3rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    }
+    
+    .product-info {
+      padding: 1.5rem;
+    }
+    
+    .product-info h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+    
+    .product-desc {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    
+    .product-meta {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .tag {
+      padding: 0.3rem 0.8rem;
+      background: rgba(102, 126, 234, 0.2);
+      border-radius: 15px;
+      font-size: 0.8rem;
+      color: #a8b8ff;
+    }
+    
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .btn-preview, .btn-view {
+      padding: 0.7rem 1.5rem;
+      background: rgba(102, 126, 234, 0.2);
+      border: 1px solid #667eea;
+      border-radius: 25px;
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    
+    .btn-preview:hover, .btn-view:hover {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    /* Flip Cards for Game Accounts */
+    .flip-grid {
+      perspective: 1000px;
+    }
+    
+    .flip-card {
+      background-color: transparent;
+      height: 350px;
+      perspective: 1000px;
+    }
+    
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .flip-card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+    }
+    
+    .game-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+    
+    .rank-badge {
+      font-size: 1.5rem;
+      margin: 1rem 0;
+      font-weight: 700;
+    }
+    
+    .account-stats {
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+    }
+    
+    .account-details {
+      list-style: none;
+      text-align: left;
+      margin: 1.5rem 0;
+      width: 100%;
+    }
+    
+    .account-details li {
+      padding: 0.5rem 0;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    
+    .price-buy {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-top: auto;
+    }
+    
+    .btn-buy {
+      padding: 0.7rem 1.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 25px;
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    
+    .btn-buy:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.5);
+    }
+    
+    /* Masonry Grid for Social Accounts */
+    .masonry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      grid-auto-rows: auto;
+    }
+    
+    .social-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.4s ease;
+      opacity: 1;
+    }
+    
+    .social-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+      border-color: rgba(102, 126, 234, 0.5);
+    }
+    
+    .social-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .platform-icon {
+      font-size: 2rem;
+    }
+    
+    .platform-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      flex: 1;
+    }
+    
+    .verified-badge {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+    
+    .social-stats {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+    
+    .social-info {
+      margin-bottom: 1.5rem;
+    }
+    
+    .social-info p {
+      color: rgba(255, 255, 255, 0.75);
+      padding: 0.4rem 0;
+      font-size: 0.95rem;
+    }
+    
+    .social-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal.show {
+      display: flex;
+    }
+    
+    .modal-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+    }
+    
+    .modal-content {
+      position: relative;
+      background: rgba(15, 12, 41, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      padding: 3rem;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80%;
+      overflow-y: auto;
+      transform: scale(0.8);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .modal.show .modal-content {
+      transform: scale(1);
+      opacity: 1;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+    
+    .modal-title {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .modal-body {
+      margin-bottom: 2rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.8;
+    }
+    
+    .modal-footer {
+      display: flex;
+      justify-content: center;
+    }
+    
+    .btn-buy-modal {
+      padding: 1rem 3rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 50px;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-buy-modal:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+    }
+    
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+      transform: translateY(150px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 10000;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .toast span {
+      color: #ffffff;
+      font-weight: 600;
+    }
+    
+    /* Auth Modal */
+    .auth-modal-content {
+      position: relative;
+      background: rgba(15, 12, 41, 0.98);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      padding: 3rem;
+      max-width: 450px;
+      width: 90%;
+      transform: scale(0.8);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .modal.show .auth-modal-content {
+      transform: scale(1);
+      opacity: 1;
+    }
+    
+    .auth-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .auth-tab {
+      flex: 1;
+      padding: 1rem;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .auth-tab::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s ease;
+    }
+    
+    .auth-tab:hover {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .auth-tab.active {
+      color: #ffffff;
+    }
+    
+    .auth-tab.active::after {
+      width: 100%;
+    }
+    
+    .auth-form {
+      display: none;
+    }
+    
+    .auth-form.active {
+      display: block;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      color: #ffffff;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
+    }
+    
+    .form-input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+    
+    .password-group {
+      position: relative;
+    }
+    
+    .password-toggle {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 0.5rem;
+      transition: color 0.3s ease;
+    }
+    
+    .password-toggle:hover {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+    }
+    
+    .remember-me input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    
+    .forgot-password {
+      color: #667eea;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .forgot-password:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+    
+    .submit-btn {
+      width: 100%;
+      padding: 1.2rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 15px;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+    }
+    
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 2rem 0;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.9rem;
+    }
+    
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .divider span {
+      padding: 0 1rem;
+    }
+    
+    .social-login {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .social-btn {
+      flex: 1;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      color: #ffffff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .social-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+    
+    body.light-mode .auth-modal-content {
+      background: rgba(255, 255, 255, 0.98);
+      color: #1a1a2e;
+    }
+    
+    body.light-mode .auth-tab {
+      color: rgba(26, 26, 46, 0.6);
+    }
+    
+    body.light-mode .auth-tab:hover {
+      color: rgba(26, 26, 46, 0.9);
+    }
+    
+    body.light-mode .auth-tab.active {
+      color: #1a1a2e;
+    }
+    
+    body.light-mode .form-label {
+      color: rgba(26, 26, 46, 0.8);
+    }
+    
+    body.light-mode .form-input {
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #1a1a2e;
+    }
+    
+    body.light-mode .form-input:focus {
+      background: rgba(0, 0, 0, 0.08);
+    }
+    
+    body.light-mode .form-input::placeholder {
+      color: rgba(26, 26, 46, 0.4);
+    }
+    
+    body.light-mode .password-toggle {
+      color: rgba(26, 26, 46, 0.5);
+    }
+    
+    body.light-mode .password-toggle:hover {
+      color: rgba(26, 26, 46, 0.8);
+    }
+    
+    body.light-mode .remember-me {
+      color: rgba(26, 26, 46, 0.7);
+    }
+    
+    body.light-mode .divider {
+      color: rgba(26, 26, 46, 0.5);
+    }
+    
+    body.light-mode .social-btn {
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #1a1a2e;
+    }
+    
+    body.light-mode .social-btn:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div id="particles-js"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="app-wrapper">
+   <nav id="navbar">
+    <div class="nav-content">
+     <div class="logo" id="site-title">
+      Media Hub
+     </div>
+     <ul class="nav-links">
+      <li><a href="#home" class="nav-link active" id="nav-home-link">Home</a></li>
+      <li><a href="#source" class="nav-link" id="nav-source-link">Source Codes</a></li>
+      <li><a href="#mobile" class="nav-link" id="nav-mobile-link">Mobile Apps</a></li>
+      <li><a href="#games" class="nav-link" id="nav-games-link">Game Accounts</a></li>
+      <li><a href="#social" class="nav-link" id="nav-social-link">Social Accounts</a></li>
+     </ul>
+     <div class="theme-controls"><button class="auth-btn" id="login-btn"> <span class="auth-icon">👤</span> <span class="auth-text">Đăng nhập</span> </button>
+      <div class="theme-toggle" id="theme-toggle">
+       <div class="theme-toggle-slider">
+        🌙
+       </div>
+      </div>
+      <div class="color-picker-btn" id="color-picker-btn"></div>
+     </div>
+    </div>
+   </nav><!-- Color Picker Panel -->
+   <div class="color-picker-panel" id="color-picker-panel">
+    <div class="color-picker-header">
+     <h3 class="color-picker-title">Tùy chỉnh màu sắc</h3><button class="color-picker-close" id="color-picker-close">✕</button>
+    </div>
+    <div class="color-option"><label class="color-option-label">Màu chính (Primary)</label>
+     <div class="color-input-wrapper"><input type="text" class="color-input" id="primary-color-input" value="#667eea" maxlength="7">
+      <div class="color-preview" id="primary-color-preview" style="background: #667eea;"></div>
+     </div>
+    </div>
+    <div class="color-option"><label class="color-option-label">Màu phụ (Secondary)</label>
+     <div class="color-input-wrapper"><input type="text" class="color-input" id="secondary-color-input" value="#764ba2" maxlength="7">
+      <div class="color-preview" id="secondary-color-preview" style="background: #764ba2;"></div>
+     </div>
+    </div>
+    <div class="color-presets">
+     <div class="color-presets-title">
+      Bảng màu có sẵn:
+     </div>
+     <div class="preset-colors">
+      <div class="preset-color" style="background: linear-gradient(135deg, #667eea, #764ba2);" data-primary="#667eea" data-secondary="#764ba2"></div>
+      <div class="preset-color" style="background: linear-gradient(135deg, #f093fb, #f5576c);" data-primary="#f093fb" data-secondary="#f5576c"></div>
+      <div class="preset-color" style="background: linear-gradient(135deg, #4facfe, #00f2fe);" data-primary="#4facfe" data-secondary="#00f2fe"></div>
+      <div class="preset-color" style="background: linear-gradient(135deg, #43e97b, #38f9d7);" data-primary="#43e97b" data-secondary="#38f9d7"></div>
+      <div class="preset-color" style="background: linear-gradient(135deg, #fa709a, #fee140);" data-primary="#fa709a" data-secondary="#fee140"></div>
+      <div class="preset-color" style="background: linear-gradient(135deg, #30cfd0, #330867);" data-primary="#30cfd0" data-secondary="#330867"></div>
+      <div class="preset-color" style="background: linear-gradient(135deg, #a8edea, #fed6e3);" data-primary="#a8edea" data-secondary="#fed6e3"></div>
+      <div class="preset-color" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);" data-primary="#ff9a9e" data-secondary="#fecfef"></div>
+      <div class="preset-color" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);" data-primary="#ffecd2" data-secondary="#fcb69f"></div>
+      <div class="preset-color" style="background: linear-gradient(135deg, #ff6e7f, #bfe9ff);" data-primary="#ff6e7f" data-secondary="#bfe9ff"></div>
+     </div>
+    </div>
+   </div>
+   <section class="hero" id="home">
+    <div class="hero-content">
+     <h1 id="hero-title">Welcome to Media Hub</h1>
+     <p id="hero-subtitle">Your premium digital marketplace for source codes, game accounts, and social media profiles</p><button class="cta-button" id="cta-button">Get Started</button>
+    </div>
+   </section>
+   <section class="features">
+    <h2>Our Premium Features</h2>
+    <div class="features-grid">
+     <div class="feature-card"><span class="feature-icon">💎</span>
+      <h3>Premium Source Codes</h3>
+      <p>Access high-quality, professionally developed source codes for your projects</p>
+     </div>
+     <div class="feature-card"><span class="feature-icon">🎮</span>
+      <h3>Game Accounts</h3>
+      <p>Premium gaming accounts with verified ranks and achievements</p>
+     </div>
+     <div class="feature-card"><span class="feature-icon">🌐</span>
+      <h3>Social Media</h3>
+      <p>Established social media accounts across all major platforms</p>
+     </div>
+     <div class="feature-card"><span class="feature-icon">🔒</span>
+      <h3>Secure Transactions</h3>
+      <p>Safe and encrypted payment processing for peace of mind</p>
+     </div>
+     <div class="feature-card"><span class="feature-icon">⚡</span>
+      <h3>Instant Delivery</h3>
+      <p>Get your digital assets delivered immediately after purchase</p>
+     </div>
+     <div class="feature-card"><span class="feature-icon">💬</span>
+      <h3>24/7 Support</h3>
+      <p>Round-the-clock customer support for all your needs</p>
+     </div>
+    </div>
+   </section><!-- Source Codes Page -->
+   <section class="page-section" id="source" style="display: none;">
+    <div class="page-container">
+     <h2 class="page-title">Premium Source Codes</h2>
+     <div class="filter-bar"><input type="text" class="search-input" placeholder="🔍 Search source codes..." id="search-source">
+      <div class="filter-tags"><button class="filter-tag active" data-filter="all">All</button> <button class="filter-tag" data-filter="web">Web</button> <button class="filter-tag" data-filter="mobile">Mobile</button> <button class="filter-tag" data-filter="game">Game</button> <button class="filter-tag" data-filter="ai">AI/ML</button>
+      </div>
+     </div>
+     <div class="products-grid" id="source-grid">
+      <div class="product-card" data-category="web">
+       <div class="product-image">
+        💻
+       </div>
+       <div class="product-info">
+        <h3>E-Commerce Platform</h3>
+        <p class="product-desc">Full-stack shopping website with admin panel</p>
+        <div class="product-meta"><span class="tag">React</span> <span class="tag">Node.js</span>
+        </div>
+        <div class="product-footer"><span class="price">$149</span> <button class="btn-preview" data-product="ecommerce">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="mobile">
+       <div class="product-image">
+        📱
+       </div>
+       <div class="product-info">
+        <h3>Dating App UI Kit</h3>
+        <p class="product-desc">Modern dating app with swipe features</p>
+        <div class="product-meta"><span class="tag">Flutter</span> <span class="tag">Firebase</span>
+        </div>
+        <div class="product-footer"><span class="price">$199</span> <button class="btn-preview" data-product="dating">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="game">
+       <div class="product-image">
+        🎮
+       </div>
+       <div class="product-info">
+        <h3>2D Platformer Game</h3>
+        <p class="product-desc">Complete game with level editor</p>
+        <div class="product-meta"><span class="tag">Unity</span> <span class="tag">C#</span>
+        </div>
+        <div class="product-footer"><span class="price">$299</span> <button class="btn-preview" data-product="game">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="ai">
+       <div class="product-image">
+        🤖
+       </div>
+       <div class="product-info">
+        <h3>AI Chatbot System</h3>
+        <p class="product-desc">GPT-powered chatbot with training</p>
+        <div class="product-meta"><span class="tag">Python</span> <span class="tag">TensorFlow</span>
+        </div>
+        <div class="product-footer"><span class="price">$399</span> <button class="btn-preview" data-product="chatbot">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="web">
+       <div class="product-image">
+        🌐
+       </div>
+       <div class="product-info">
+        <h3>Social Network CMS</h3>
+        <p class="product-desc">Complete social media platform</p>
+        <div class="product-meta"><span class="tag">Vue.js</span> <span class="tag">Laravel</span>
+        </div>
+        <div class="product-footer"><span class="price">$499</span> <button class="btn-preview" data-product="social">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="mobile">
+       <div class="product-image">
+        📸
+       </div>
+       <div class="product-info">
+        <h3>Photo Editor App</h3>
+        <p class="product-desc">Professional photo editing suite</p>
+        <div class="product-meta"><span class="tag">React Native</span> <span class="tag">OpenCV</span>
+        </div>
+        <div class="product-footer"><span class="price">$249</span> <button class="btn-preview" data-product="photo">Preview</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Mobile Apps Page -->
+   <section class="page-section" id="mobile" style="display: none;">
+    <div class="page-container">
+     <h2 class="page-title">Premium Mobile Apps</h2>
+     <div class="filter-bar"><input type="text" class="search-input" placeholder="🔍 Search mobile apps..." id="search-mobile">
+      <div class="filter-tags"><button class="filter-tag-mobile active" data-filter="all">All Apps</button> <button class="filter-tag-mobile" data-filter="ios">iOS</button> <button class="filter-tag-mobile" data-filter="android">Android</button> <button class="filter-tag-mobile" data-filter="crossplatform">Cross-Platform</button>
+      </div>
+     </div>
+     <div class="products-grid" id="mobile-grid">
+      <div class="product-card" data-category="crossplatform">
+       <div class="product-image">
+        📱
+       </div>
+       <div class="product-info">
+        <h3>Food Delivery App</h3>
+        <p class="product-desc">Complete food delivery solution with real-time tracking</p>
+        <div class="product-meta"><span class="tag">React Native</span> <span class="tag">Firebase</span> <span class="tag">Maps API</span>
+        </div>
+        <div class="product-footer"><span class="price">$599</span> <button class="btn-preview" data-product="food-delivery">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="ios">
+       <div class="product-image">
+        🏋️
+       </div>
+       <div class="product-info">
+        <h3>Fitness Tracker iOS</h3>
+        <p class="product-desc">Premium fitness app with workout plans and tracking</p>
+        <div class="product-meta"><span class="tag">SwiftUI</span> <span class="tag">HealthKit</span> <span class="tag">Core Data</span>
+        </div>
+        <div class="product-footer"><span class="price">$449</span> <button class="btn-preview" data-product="fitness-ios">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="android">
+       <div class="product-image">
+        🛒
+       </div>
+       <div class="product-info">
+        <h3>E-Commerce Android</h3>
+        <p class="product-desc">Modern shopping app with payment integration</p>
+        <div class="product-meta"><span class="tag">Kotlin</span> <span class="tag">Jetpack Compose</span> <span class="tag">Stripe</span>
+        </div>
+        <div class="product-footer"><span class="price">$499</span> <button class="btn-preview" data-product="ecommerce-android">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="crossplatform">
+       <div class="product-image">
+        💬
+       </div>
+       <div class="product-info">
+        <h3>Chat Messenger</h3>
+        <p class="product-desc">Real-time messaging app with voice/video calls</p>
+        <div class="product-meta"><span class="tag">Flutter</span> <span class="tag">WebRTC</span> <span class="tag">Socket.io</span>
+        </div>
+        <div class="product-footer"><span class="price">$799</span> <button class="btn-preview" data-product="chat-messenger">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="ios">
+       <div class="product-image">
+        🎵
+       </div>
+       <div class="product-info">
+        <h3>Music Streaming iOS</h3>
+        <p class="product-desc">Spotify-like music player with offline mode</p>
+        <div class="product-meta"><span class="tag">Swift</span> <span class="tag">AVFoundation</span> <span class="tag">CloudKit</span>
+        </div>
+        <div class="product-footer"><span class="price">$699</span> <button class="btn-preview" data-product="music-ios">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="android">
+       <div class="product-image">
+        📸
+       </div>
+       <div class="product-info">
+        <h3>Photo Editor Pro</h3>
+        <p class="product-desc">Professional photo editing with AI filters</p>
+        <div class="product-meta"><span class="tag">Kotlin</span> <span class="tag">OpenCV</span> <span class="tag">TensorFlow</span>
+        </div>
+        <div class="product-footer"><span class="price">$549</span> <button class="btn-preview" data-product="photo-editor">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="crossplatform">
+       <div class="product-image">
+        🏠
+       </div>
+       <div class="product-info">
+        <h3>Real Estate App</h3>
+        <p class="product-desc">Property listing with AR view and mortgage calculator</p>
+        <div class="product-meta"><span class="tag">React Native</span> <span class="tag">ARKit/ARCore</span> <span class="tag">MapBox</span>
+        </div>
+        <div class="product-footer"><span class="price">$649</span> <button class="btn-preview" data-product="real-estate">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="crossplatform">
+       <div class="product-image">
+        🎓
+       </div>
+       <div class="product-info">
+        <h3>Learning Management System</h3>
+        <p class="product-desc">Complete LMS with courses, quizzes, and certificates</p>
+        <div class="product-meta"><span class="tag">Flutter</span> <span class="tag">Video Player</span> <span class="tag">PDF Viewer</span>
+        </div>
+        <div class="product-footer"><span class="price">$849</span> <button class="btn-preview" data-product="lms">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="ios">
+       <div class="product-image">
+        🚗
+       </div>
+       <div class="product-info">
+        <h3>Ride Sharing iOS</h3>
+        <p class="product-desc">Uber-like app for drivers and passengers</p>
+        <div class="product-meta"><span class="tag">SwiftUI</span> <span class="tag">MapKit</span> <span class="tag">Push Notifications</span>
+        </div>
+        <div class="product-footer"><span class="price">$899</span> <button class="btn-preview" data-product="rideshare">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="android">
+       <div class="product-image">
+        🎮
+       </div>
+       <div class="product-info">
+        <h3>Gaming Hub Android</h3>
+        <p class="product-desc">Game discovery and community platform</p>
+        <div class="product-meta"><span class="tag">Kotlin</span> <span class="tag">Material 3</span> <span class="tag">Room DB</span>
+        </div>
+        <div class="product-footer"><span class="price">$399</span> <button class="btn-preview" data-product="gaming-hub">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="crossplatform">
+       <div class="product-image">
+        💰
+       </div>
+       <div class="product-info">
+        <h3>Crypto Wallet App</h3>
+        <p class="product-desc">Secure cryptocurrency wallet with trading features</p>
+        <div class="product-meta"><span class="tag">React Native</span> <span class="tag">Blockchain</span> <span class="tag">Biometric Auth</span>
+        </div>
+        <div class="product-footer"><span class="price">$999</span> <button class="btn-preview" data-product="crypto-wallet">Preview</button>
+        </div>
+       </div>
+      </div>
+      <div class="product-card" data-category="crossplatform">
+       <div class="product-image">
+        🍕
+       </div>
+       <div class="product-info">
+        <h3>Restaurant POS System</h3>
+        <p class="product-desc">Complete point-of-sale system for restaurants</p>
+        <div class="product-meta"><span class="tag">Flutter</span> <span class="tag">SQLite</span> <span class="tag">Receipt Printer</span>
+        </div>
+        <div class="product-footer"><span class="price">$749</span> <button class="btn-preview" data-product="restaurant-pos">Preview</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Game Accounts Page -->
+   <section class="page-section" id="games" style="display: none;">
+    <div class="page-container">
+     <h2 class="page-title">Premium Game Accounts</h2>
+     <div class="filter-bar"><input type="text" class="search-input" placeholder="🔍 Search games..." id="search-games">
+      <div class="filter-tags"><button class="filter-tag-game active" data-filter="all">All Games</button> <button class="filter-tag-game" data-filter="moba">MOBA</button> <button class="filter-tag-game" data-filter="fps">FPS</button> <button class="filter-tag-game" data-filter="mmorpg">MMORPG</button> <button class="filter-tag-game" data-filter="battle">Battle Royale</button>
+      </div>
+     </div>
+     <div class="products-grid flip-grid" id="games-grid">
+      <div class="flip-card" data-category="moba">
+       <div class="flip-card-inner">
+        <div class="flip-card-front">
+         <div class="game-icon">
+          ⚔���
+         </div>
+         <h3>League of Legends</h3>
+         <p class="rank-badge">💎 Diamond II</p>
+         <p class="account-stats">150+ Champions | 200+ Skins</p>
+        </div>
+        <div class="flip-card-back">
+         <h3>Account Details</h3>
+         <ul class="account-details">
+          <li>✓ Rank: Diamond II</li>
+          <li>✓ Champions: 150+</li>
+          <li>✓ Skins: 200+ (Legendary)</li>
+          <li>✓ Blue Essence: 50,000</li>
+          <li>✓ Honor Level: 5</li>
+         </ul>
+         <div class="price-buy"><span class="price">$299</span> <button class="btn-buy">Buy Now</button>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="flip-card" data-category="fps">
+       <div class="flip-card-inner">
+        <div class="flip-card-front">
+         <div class="game-icon">
+          🎯
+         </div>
+         <h3>Valorant</h3>
+         <p class="rank-badge">🔥 Immortal</p>
+         <p class="account-stats">All Agents | 50+ Skins</p>
+        </div>
+        <div class="flip-card-back">
+         <h3>Account Details</h3>
+         <ul class="account-details">
+          <li>✓ Rank: Immortal</li>
+          <li>✓ Agents: All Unlocked</li>
+          <li>✓ Skins: 50+ Premium</li>
+          <li>✓ Radianite: 10,000</li>
+          <li>✓ Battle Pass: Active</li>
+         </ul>
+         <div class="price-buy"><span class="price">$449</span> <button class="btn-buy">Buy Now</button>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="flip-card" data-category="battle">
+       <div class="flip-card-inner">
+        <div class="flip-card-front">
+         <div class="game-icon">
+          🪂
+         </div>
+         <h3>PUBG Mobile</h3>
+         <p class="rank-badge">👑 Conqueror</p>
+         <p class="account-stats">Max Level | 100+ Outfits</p>
+        </div>
+        <div class="flip-card-back">
+         <h3>Account Details</h3>
+         <ul class="account-details">
+          <li>✓ Rank: Conqueror</li>
+          <li>✓ Level: Max (100)</li>
+          <li>✓ Outfits: 100+</li>
+          <li>✓ Gun Skins: 80+</li>
+          <li>✓ UC: 10,000</li>
+         </ul>
+         <div class="price-buy"><span class="price">$199</span> <button class="btn-buy">Buy Now</button>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="flip-card" data-category="mmorpg">
+       <div class="flip-card-inner">
+        <div class="flip-card-front">
+         <div class="game-icon">
+          🗡️
+         </div>
+         <h3>World of Warcraft</h3>
+         <p class="rank-badge">⭐ Mythic Raider</p>
+         <p class="account-stats">Level 70 | Epic Gear</p>
+        </div>
+        <div class="flip-card-back">
+         <h3>Account Details</h3>
+         <ul class="account-details">
+          <li>✓ Level: 70 Max</li>
+          <li>✓ Item Level: 480+</li>
+          <li>✓ Mounts: 300+</li>
+          <li>✓ Pets: 500+</li>
+          <li>✓ Gold: 1M+</li>
+         </ul>
+         <div class="price-buy"><span class="price">$599</span> <button class="btn-buy">Buy Now</button>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="flip-card" data-category="moba">
+       <div class="flip-card-inner">
+        <div class="flip-card-front">
+         <div class="game-icon">
+          🛡️
+         </div>
+         <h3>Dota 2</h3>
+         <p class="rank-badge">🌟 Divine</p>
+         <p class="account-stats">High MMR | Arcanas</p>
+        </div>
+        <div class="flip-card-back">
+         <h3>Account Details</h3>
+         <ul class="account-details">
+          <li>✓ MMR: 5500+</li>
+          <li>✓ Arcanas: 8</li>
+          <li>✓ Immortals: 50+</li>
+          <li>✓ Battle Pass: Max</li>
+          <li>✓ Commends: 1000+</li>
+         </ul>
+         <div class="price-buy"><span class="price">$399</span> <button class="btn-buy">Buy Now</button>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="flip-card" data-category="fps">
+       <div class="flip-card-inner">
+        <div class="flip-card-front">
+         <div class="game-icon">
+          💥
+         </div>
+         <h3>CS:GO</h3>
+         <p class="rank-badge">🏆 Global Elite</p>
+         <p class="account-stats">Rare Skins | Knife</p>
+        </div>
+        <div class="flip-card-back">
+         <h3>Account Details</h3>
+         <ul class="account-details">
+          <li>✓ Rank: Global Elite</li>
+          <li>✓ Hours: 3000+</li>
+          <li>✓ Knife: Karambit Fade</li>
+          <li>✓ Inventory: $2000+</li>
+          <li>✓ Service Medal: 2023</li>
+         </ul>
+         <div class="price-buy"><span class="price">$899</span> <button class="btn-buy">Buy Now</button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Social Accounts Page -->
+   <section class="page-section" id="social" style="display: none;">
+    <div class="page-container">
+     <h2 class="page-title">Premium Social Media Accounts</h2>
+     <div class="filter-bar"><input type="text" class="search-input" placeholder="🔍 Search platforms..." id="search-social">
+      <div class="filter-tags"><button class="filter-tag-social active" data-filter="all">All Platforms</button> <button class="filter-tag-social" data-filter="facebook">Facebook</button> <button class="filter-tag-social" data-filter="instagram">Instagram</button> <button class="filter-tag-social" data-filter="tiktok">TikTok</button> <button class="filter-tag-social" data-filter="twitter">X/Twitter</button>
+      </div>
+     </div>
+     <div class="masonry-grid" id="social-grid">
+      <div class="social-card" data-category="facebook">
+       <div class="social-header"><span class="platform-icon">📘</span> <span class="platform-name">Facebook</span> <span class="verified-badge">✓</span>
+       </div>
+       <div class="social-stats">
+        <div class="stat"><span class="stat-value">50K</span> <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat"><span class="stat-value">5.2%</span> <span class="stat-label">Engagement</span>
+        </div>
+       </div>
+       <div class="social-info">
+        <p>✓ Verified Page</p>
+        <p>✓ Active Community</p>
+        <p>✓ High Engagement Rate</p>
+       </div>
+       <div class="social-footer"><span class="price">$799</span> <button class="btn-view">View Details</button>
+       </div>
+      </div>
+      <div class="social-card" data-category="instagram">
+       <div class="social-header"><span class="platform-icon">📷</span> <span class="platform-name">Instagram</span> <span class="verified-badge">✓</span>
+       </div>
+       <div class="social-stats">
+        <div class="stat"><span class="stat-value">120K</span> <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat"><span class="stat-value">8.5%</span> <span class="stat-label">Engagement</span>
+        </div>
+       </div>
+       <div class="social-info">
+        <p>✓ Blue Checkmark</p>
+        <p>✓ Fashion Niche</p>
+        <p>✓ Premium Content</p>
+       </div>
+       <div class="social-footer"><span class="price">$1,299</span> <button class="btn-view">View Details</button>
+       </div>
+      </div>
+      <div class="social-card" data-category="tiktok">
+       <div class="social-header"><span class="platform-icon">🎵</span> <span class="platform-name">TikTok</span> <span class="verified-badge">✓</span>
+       </div>
+       <div class="social-stats">
+        <div class="stat"><span class="stat-value">500K</span> <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat"><span class="stat-value">15%</span> <span class="stat-label">Engagement</span>
+        </div>
+       </div>
+       <div class="social-info">
+        <p>✓ Verified Creator</p>
+        <p>✓ Viral Content</p>
+        <p>✓ Creator Fund Eligible</p>
+       </div>
+       <div class="social-footer"><span class="price">$2,499</span> <button class="btn-view">View Details</button>
+       </div>
+      </div>
+      <div class="social-card" data-category="twitter">
+       <div class="social-header"><span class="platform-icon">✖️</span> <span class="platform-name">X (Twitter)</span> <span class="verified-badge">✓</span>
+       </div>
+       <div class="social-stats">
+        <div class="stat"><span class="stat-value">80K</span> <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat"><span class="stat-value">6.8%</span> <span class="stat-label">Engagement</span>
+        </div>
+       </div>
+       <div class="social-info">
+        <p>✓ Premium Subscription</p>
+        <p>✓ Tech Influencer</p>
+        <p>✓ Active Daily</p>
+       </div>
+       <div class="social-footer"><span class="price">$999</span> <button class="btn-view">View Details</button>
+       </div>
+      </div>
+      <div class="social-card" data-category="instagram">
+       <div class="social-header"><span class="platform-icon">📷</span> <span class="platform-name">Instagram</span>
+       </div>
+       <div class="social-stats">
+        <div class="stat"><span class="stat-value">35K</span> <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat"><span class="stat-value">4.2%</span> <span class="stat-label">Engagement</span>
+        </div>
+       </div>
+       <div class="social-info">
+        <p>✓ Food &amp; Travel</p>
+        <p>✓ Quality Content</p>
+        <p>✓ Growing Fast</p>
+       </div>
+       <div class="social-footer"><span class="price">$499</span> <button class="btn-view">View Details</button>
+       </div>
+      </div>
+      <div class="social-card" data-category="facebook">
+       <div class="social-header"><span class="platform-icon">📘</span> <span class="platform-name">Facebook</span>
+       </div>
+       <div class="social-stats">
+        <div class="stat"><span class="stat-value">25K</span> <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat"><span class="stat-value">3.8%</span> <span class="stat-label">Engagement</span>
+        </div>
+       </div>
+       <div class="social-info">
+        <p>✓ Business Page</p>
+        <p>✓ Aged Account</p>
+        <p>✓ Clean History</p>
+       </div>
+       <div class="social-footer"><span class="price">$399</span> <button class="btn-view">View Details</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Auth Modal -->
+   <div class="modal" id="auth-modal">
+    <div class="modal-backdrop"></div>
+    <div class="auth-modal-content"><button class="modal-close" id="close-auth-modal">✕</button>
+     <div class="auth-tabs"><button class="auth-tab active" data-tab="login">Đăng nhập</button> <button class="auth-tab" data-tab="register">Đăng ký</button>
+     </div><!-- Login Form -->
+     <form class="auth-form active" id="login-form">
+      <div class="form-group"><label class="form-label" for="login-email">Email</label> <input type="email" id="login-email" class="form-input" placeholder="example@email.com" required>
+      </div>
+      <div class="form-group"><label class="form-label" for="login-password">Mật khẩu</label>
+       <div class="password-group"><input type="password" id="login-password" class="form-input" placeholder="••••••••" required> <button type="button" class="password-toggle" data-target="login-password">👁️</button>
+       </div>
+      </div>
+      <div class="form-options"><label class="remember-me"> <input type="checkbox" id="remember-me"> <span>Ghi nhớ</span> </label> <a href="#" class="forgot-password">Quên mật khẩu?</a>
+      </div><button type="submit" class="submit-btn">Đăng nhập</button>
+      <div class="divider"><span>Hoặc đăng nhập với</span>
+      </div>
+      <div class="social-login"><button type="button" class="social-btn" data-provider="google">🔍</button> <button type="button" class="social-btn" data-provider="facebook">📘</button> <button type="button" class="social-btn" data-provider="github">⚫</button>
+      </div>
+     </form><!-- Register Form -->
+     <form class="auth-form" id="register-form">
+      <div class="form-group"><label class="form-label" for="register-name">Họ và tên</label> <input type="text" id="register-name" class="form-input" placeholder="Nguyễn Văn A" required>
+      </div>
+      <div class="form-group"><label class="form-label" for="register-email">Email</label> <input type="email" id="register-email" class="form-input" placeholder="example@email.com" required>
+      </div>
+      <div class="form-group"><label class="form-label" for="register-password">Mật khẩu</label>
+       <div class="password-group"><input type="password" id="register-password" class="form-input" placeholder="••••••••" required> <button type="button" class="password-toggle" data-target="register-password">👁️</button>
+       </div>
+      </div>
+      <div class="form-group"><label class="form-label" for="register-confirm">Xác nhận mật khẩu</label>
+       <div class="password-group"><input type="password" id="register-confirm" class="form-input" placeholder="••••••••" required> <button type="button" class="password-toggle" data-target="register-confirm">👁️</button>
+       </div>
+      </div><button type="submit" class="submit-btn">Đăng ký</button>
+      <div class="divider"><span>Hoặc đăng ký với</span>
+      </div>
+      <div class="social-login"><button type="button" class="social-btn" data-provider="google">🔍</button> <button type="button" class="social-btn" data-provider="facebook">📘</button> <button type="button" class="social-btn" data-provider="github">⚫</button>
+      </div>
+     </form>
+    </div>
+   </div><!-- Preview Modal -->
+   <div class="modal" id="preview-modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content"><button class="modal-close" id="close-modal">✕</button>
+     <h2 class="modal-title" id="modal-title">Product Preview</h2>
+     <div class="modal-body" id="modal-body">
+      <p>Loading preview...</p>
+     </div>
+     <div class="modal-footer"><button class="btn-buy-modal">Purchase Now</button>
+     </div>
+    </div>
+   </div><!-- Notification Toast -->
+   <div class="toast" id="toast"><span id="toast-message"></span>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      site_title: "Media Hub",
+      hero_title: "Welcome to Media Hub",
+      hero_subtitle: "Your premium digital marketplace for source codes, game accounts, and social media profiles",
+      nav_home: "Home",
+      nav_source: "Source Codes",
+      nav_games: "Game Accounts",
+      nav_social: "Social Accounts",
+      cta_button: "Get Started",
+      primary_color: "#667eea",
+      secondary_color: "#764ba2",
+      background_color: "#0f0c29",
+      text_color: "#ffffff",
+      surface_color: "rgba(255, 255, 255, 0.05)",
+      font_family: "Inter",
+      font_size: 16
+    };
+    
+    async function onConfigChange(config) {
+      const siteTitle = config.site_title || defaultConfig.site_title;
+      const heroTitle = config.hero_title || defaultConfig.hero_title;
+      const heroSubtitle = config.hero_subtitle || defaultConfig.hero_subtitle;
+      const navHome = config.nav_home || defaultConfig.nav_home;
+      const navSource = config.nav_source || defaultConfig.nav_source;
+      const navGames = config.nav_games || defaultConfig.nav_games;
+      const navSocial = config.nav_social || defaultConfig.nav_social;
+      const ctaButton = config.cta_button || defaultConfig.cta_button;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      
+      document.getElementById('site-title').textContent = siteTitle;
+      document.getElementById('hero-title').textContent = heroTitle;
+      document.getElementById('hero-subtitle').textContent = heroSubtitle;
+      document.getElementById('nav-home').textContent = navHome;
+      document.getElementById('nav-source').textContent = navSource;
+      document.getElementById('nav-games').textContent = navGames;
+      document.getElementById('nav-social').textContent = navSocial;
+      document.getElementById('cta-button').textContent = ctaButton;
+      
+      document.body.style.background = `linear-gradient(135deg, ${backgroundColor}, ${primaryColor}, ${secondaryColor})`;
+      document.body.style.color = textColor;
+      
+      const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      document.body.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      
+      document.body.style.fontSize = `${fontSize}px`;
+      document.querySelector('.hero h1').style.fontSize = `${fontSize * 2.8}px`;
+      document.querySelector('.hero p').style.fontSize = `${fontSize * 1.4}px`;
+      document.querySelector('.features h2').style.fontSize = `${fontSize * 3}px`;
+      
+      const gradientBg = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+      document.querySelectorAll('.cta-button').forEach(btn => {
+        btn.style.background = gradientBg;
+      });
+      
+      document.querySelectorAll('.feature-card').forEach(card => {
+        card.style.background = surfaceColor;
+      });
+      
+      document.querySelectorAll('.orb1').forEach(orb => {
+        orb.style.background = primaryColor;
+      });
+      
+      document.querySelectorAll('.orb2').forEach(orb => {
+        orb.style.background = secondaryColor;
+      });
+    }
+    
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) {
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            if (window.elementSdk) {
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }
+      };
+    }
+    
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["site_title", config.site_title || defaultConfig.site_title],
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["nav_home", config.nav_home || defaultConfig.nav_home],
+        ["nav_source", config.nav_source || defaultConfig.nav_source],
+        ["nav_games", config.nav_games || defaultConfig.nav_games],
+        ["nav_social", config.nav_social || defaultConfig.nav_social],
+        ["cta_button", config.cta_button || defaultConfig.cta_button]
+      ]);
+    }
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+    
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 80, density: { enable: true, value_area: 800 } },
+        color: { value: '#ffffff' },
+        shape: { type: 'circle' },
+        opacity: { value: 0.3, random: true },
+        size: { value: 3, random: true },
+        line_linked: {
+          enable: true,
+          distance: 150,
+          color: '#ffffff',
+          opacity: 0.2,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 2,
+          direction: 'none',
+          random: true,
+          straight: false,
+          out_mode: 'out',
+          bounce: false
+        }
+      },
+      interactivity: {
+        detect_on: 'canvas',
+        events: {
+          onhover: { enable: true, mode: 'grab' },
+          onclick: { enable: true, mode: 'push' },
+          resize: true
+        },
+        modes: {
+          grab: { distance: 140, line_linked: { opacity: 0.5 } },
+          push: { particles_nb: 4 }
+        }
+      },
+      retina_detect: true
+    });
+    
+    gsap.registerPlugin(ScrollTrigger);
+    
+    gsap.to('.hero-content', {
+      opacity: 1,
+      y: 0,
+      duration: 1.2,
+      ease: 'power3.out',
+      delay: 0.3
+    });
+    
+    const featureCards = document.querySelectorAll('.feature-card');
+    featureCards.forEach((card, index) => {
+      gsap.to(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        },
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        delay: index * 0.1,
+        ease: 'power3.out'
+      });
+    });
+    
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+    
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        
+        const targetId = link.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+    
+    document.querySelector('.cta-button').addEventListener('click', () => {
+      const featuresSection = document.querySelector('.features');
+      featuresSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    
+    // Page Navigation System
+    function showPage(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page-section').forEach(page => {
+        page.style.display = 'none';
+      });
+      document.querySelector('.hero').style.display = 'none';
+      document.querySelector('.features').style.display = 'none';
+      
+      // Show selected page
+      if (pageId === 'home') {
+        document.querySelector('.hero').style.display = 'flex';
+        document.querySelector('.features').style.display = 'block';
+      } else {
+        const targetPage = document.getElementById(pageId);
+        if (targetPage) {
+          targetPage.style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          
+          // Animate cards on page show
+          gsap.fromTo(
+            targetPage.querySelectorAll('.product-card, .flip-card, .social-card'),
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' }
+          );
+        }
+      }
+    }
+    
+    // Enhanced navigation with page switching
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        
+        const targetId = link.getAttribute('href').substring(1);
+        showPage(targetId);
+      });
+    });
+    
+    // Filter functionality for Source Codes
+    const sourceFilters = document.querySelectorAll('.filter-tag');
+    const sourceCards = document.querySelectorAll('#source-grid .product-card');
+    const searchSource = document.getElementById('search-source');
+    
+    sourceFilters.forEach(filter => {
+      filter.addEventListener('click', () => {
+        sourceFilters.forEach(f => f.classList.remove('active'));
+        filter.classList.add('active');
+        
+        const category = filter.getAttribute('data-filter');
+        
+        sourceCards.forEach(card => {
+          if (category === 'all' || card.getAttribute('data-category') === category) {
+            card.style.display = 'block';
+            gsap.fromTo(card, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4 });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    if (searchSource) {
+      searchSource.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        sourceCards.forEach(card => {
+          const title = card.querySelector('h3').textContent.toLowerCase();
+          const desc = card.querySelector('.product-desc').textContent.toLowerCase();
+          
+          if (title.includes(searchTerm) || desc.includes(searchTerm)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    }
+    
+    // Filter functionality for Game Accounts
+    const gameFilters = document.querySelectorAll('.filter-tag-game');
+    const gameCards = document.querySelectorAll('#games-grid .flip-card');
+    const searchGames = document.getElementById('search-games');
+    
+    gameFilters.forEach(filter => {
+      filter.addEventListener('click', () => {
+        gameFilters.forEach(f => f.classList.remove('active'));
+        filter.classList.add('active');
+        
+        const category = filter.getAttribute('data-filter');
+        
+        gameCards.forEach(card => {
+          if (category === 'all' || card.getAttribute('data-category') === category) {
+            card.style.display = 'block';
+            gsap.fromTo(card, { opacity: 0, rotateY: -90 }, { opacity: 1, rotateY: 0, duration: 0.5 });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    if (searchGames) {
+      searchGames.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        gameCards.forEach(card => {
+          const title = card.querySelector('h3').textContent.toLowerCase();
+          
+          if (title.includes(searchTerm)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    }
+    
+    // Filter functionality for Mobile Apps
+    const mobileFilters = document.querySelectorAll('.filter-tag-mobile');
+    const mobileCards = document.querySelectorAll('#mobile-grid .product-card');
+    const searchMobile = document.getElementById('search-mobile');
+    
+    mobileFilters.forEach(filter => {
+      filter.addEventListener('click', () => {
+        mobileFilters.forEach(f => f.classList.remove('active'));
+        filter.classList.add('active');
+        
+        const category = filter.getAttribute('data-filter');
+        
+        mobileCards.forEach(card => {
+          if (category === 'all' || card.getAttribute('data-category') === category) {
+            card.style.display = 'block';
+            gsap.fromTo(card, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4 });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    if (searchMobile) {
+      searchMobile.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        mobileCards.forEach(card => {
+          const title = card.querySelector('h3').textContent.toLowerCase();
+          const desc = card.querySelector('.product-desc').textContent.toLowerCase();
+          
+          if (title.includes(searchTerm) || desc.includes(searchTerm)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    }
+    
+    // Filter functionality for Social Accounts
+    const socialFilters = document.querySelectorAll('.filter-tag-social');
+    const socialCards = document.querySelectorAll('#social-grid .social-card');
+    const searchSocial = document.getElementById('search-social');
+    
+    socialFilters.forEach(filter => {
+      filter.addEventListener('click', () => {
+        socialFilters.forEach(f => f.classList.remove('active'));
+        filter.classList.add('active');
+        
+        const category = filter.getAttribute('data-filter');
+        
+        socialCards.forEach(card => {
+          if (category === 'all' || card.getAttribute('data-category') === category) {
+            card.style.display = 'block';
+            gsap.fromTo(card, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    if (searchSocial) {
+      searchSocial.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        socialCards.forEach(card => {
+          const platform = card.querySelector('.platform-name').textContent.toLowerCase();
+          
+          if (platform.includes(searchTerm)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    }
+    
+    // Modal functionality
+    const modal = document.getElementById('preview-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const closeModal = document.getElementById('close-modal');
+    
+    const previewButtons = document.querySelectorAll('.btn-preview');
+    previewButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const productName = btn.getAttribute('data-product');
+        modalTitle.textContent = `Preview: ${productName}`;
+        modalBody.innerHTML = `
+          <div style="text-align: center; padding: 2rem 0;">
+            <div style="font-size: 5rem; margin-bottom: 1rem;">📦</div>
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Product Preview</h3>
+            <p style="color: rgba(255, 255, 255, 0.7); line-height: 1.8;">
+              This is a demo preview for <strong>${productName}</strong>.<br>
+              Full source code includes documentation, setup guide, and lifetime updates.<br><br>
+              ✓ Clean, well-documented code<br>
+              ✓ Responsive design<br>
+              ✓ Easy customization<br>
+              ✓ Free updates
+            </p>
+          </div>
+        `;
+        modal.classList.add('show');
+      });
+    });
+    
+    closeModal.addEventListener('click', () => {
+      modal.classList.remove('show');
+    });
+    
+    modal.querySelector('.modal-backdrop').addEventListener('click', () => {
+      modal.classList.remove('show');
+    });
+    
+    // Toast notification function
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    
+    function showToast(message) {
+      toastMessage.textContent = message;
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Buy button functionality
+    const buyButtons = document.querySelectorAll('.btn-buy, .btn-buy-modal, .btn-view');
+    buyButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        showToast('🎉 Added to cart! Proceeding to checkout...');
+        if (modal.classList.contains('show')) {
+          modal.classList.remove('show');
+        }
+      });
+    });
+    
+    // Parallax effect for orbs
+    document.addEventListener('mousemove', (e) => {
+      const mouseX = e.clientX / window.innerWidth;
+      const mouseY = e.clientY / window.innerHeight;
+      
+      gsap.to('.orb1', {
+        x: mouseX * 50,
+        y: mouseY * 50,
+        duration: 2,
+        ease: 'power2.out'
+      });
+      
+      gsap.to('.orb2', {
+        x: mouseX * -30,
+        y: mouseY * -30,
+        duration: 2,
+        ease: 'power2.out'
+      });
+    });
+    
+    // Theme Toggle Functionality
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleSlider = themeToggle.querySelector('.theme-toggle-slider');
+    let isLightMode = false;
+    
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      isLightMode = true;
+      document.body.classList.add('light-mode');
+      themeToggle.classList.add('light');
+      themeToggleSlider.textContent = '☀️';
+    }
+    
+    themeToggle.addEventListener('click', () => {
+      isLightMode = !isLightMode;
+      
+      if (isLightMode) {
+        document.body.classList.add('light-mode');
+        themeToggle.classList.add('light');
+        themeToggleSlider.textContent = '☀️';
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.body.classList.remove('light-mode');
+        themeToggle.classList.remove('light');
+        themeToggleSlider.textContent = '🌙';
+        localStorage.setItem('theme', 'dark');
+      }
+      
+      // Animate transition
+      gsap.to(document.body, {
+        duration: 0.5,
+        ease: 'power2.inOut'
+      });
+    });
+    
+    // Color Picker Functionality
+    const colorPickerBtn = document.getElementById('color-picker-btn');
+    const colorPickerPanel = document.getElementById('color-picker-panel');
+    const colorPickerClose = document.getElementById('color-picker-close');
+    const primaryColorInput = document.getElementById('primary-color-input');
+    const secondaryColorInput = document.getElementById('secondary-color-input');
+    const primaryColorPreview = document.getElementById('primary-color-preview');
+    const secondaryColorPreview = document.getElementById('secondary-color-preview');
+    
+    // Load saved colors
+    const savedPrimaryColor = localStorage.getItem('primaryColor') || '#667eea';
+    const savedSecondaryColor = localStorage.getItem('secondaryColor') || '#764ba2';
+    
+    primaryColorInput.value = savedPrimaryColor;
+    secondaryColorInput.value = savedSecondaryColor;
+    primaryColorPreview.style.background = savedPrimaryColor;
+    secondaryColorPreview.style.background = savedSecondaryColor;
+    
+    // Apply saved colors on load
+    if (window.elementSdk && window.elementSdk.config) {
+      window.elementSdk.setConfig({
+        primary_color: savedPrimaryColor,
+        secondary_color: savedSecondaryColor
+      });
+    }
+    
+    colorPickerBtn.addEventListener('click', () => {
+      colorPickerPanel.classList.toggle('show');
+    });
+    
+    colorPickerClose.addEventListener('click', () => {
+      colorPickerPanel.classList.remove('show');
+    });
+    
+    // Close panel when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!colorPickerPanel.contains(e.target) && !colorPickerBtn.contains(e.target)) {
+        colorPickerPanel.classList.remove('show');
+      }
+    });
+    
+    // Primary color input
+    primaryColorInput.addEventListener('input', (e) => {
+      let value = e.target.value;
+      if (value.startsWith('#') && value.length === 7) {
+        primaryColorPreview.style.background = value;
+        applyColors(value, secondaryColorInput.value);
+        localStorage.setItem('primaryColor', value);
+      }
+    });
+    
+    // Secondary color input
+    secondaryColorInput.addEventListener('input', (e) => {
+      let value = e.target.value;
+      if (value.startsWith('#') && value.length === 7) {
+        secondaryColorPreview.style.background = value;
+        applyColors(primaryColorInput.value, value);
+        localStorage.setItem('secondaryColor', value);
+      }
+    });
+    
+    // Color preview click to open native color picker
+    primaryColorPreview.addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.type = 'color';
+      tempInput.value = primaryColorInput.value;
+      tempInput.addEventListener('input', (e) => {
+        primaryColorInput.value = e.target.value;
+        primaryColorPreview.style.background = e.target.value;
+        applyColors(e.target.value, secondaryColorInput.value);
+        localStorage.setItem('primaryColor', e.target.value);
+      });
+      tempInput.click();
+    });
+    
+    secondaryColorPreview.addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.type = 'color';
+      tempInput.value = secondaryColorInput.value;
+      tempInput.addEventListener('input', (e) => {
+        secondaryColorInput.value = e.target.value;
+        secondaryColorPreview.style.background = e.target.value;
+        applyColors(primaryColorInput.value, e.target.value);
+        localStorage.setItem('secondaryColor', e.target.value);
+      });
+      tempInput.click();
+    });
+    
+    // Preset colors
+    const presetColors = document.querySelectorAll('.preset-color');
+    presetColors.forEach(preset => {
+      preset.addEventListener('click', () => {
+        const primary = preset.getAttribute('data-primary');
+        const secondary = preset.getAttribute('data-secondary');
+        
+        primaryColorInput.value = primary;
+        secondaryColorInput.value = secondary;
+        primaryColorPreview.style.background = primary;
+        secondaryColorPreview.style.background = secondary;
+        
+        applyColors(primary, secondary);
+        localStorage.setItem('primaryColor', primary);
+        localStorage.setItem('secondaryColor', secondary);
+        
+        showToast('🎨 Đã áp dụng bảng màu!');
+      });
+    });
+    
+    // Apply colors to all elements
+    function applyColors(primary, secondary) {
+      if (window.elementSdk && window.elementSdk.config) {
+        window.elementSdk.setConfig({
+          primary_color: primary,
+          secondary_color: secondary
+        });
+      }
+      
+      // Apply to body gradient
+      const backgroundColors = ['#0f0c29', '#302b63', '#24243e'];
+      if (isLightMode) {
+        document.body.style.background = `linear-gradient(135deg, #f5f7fa, ${primary}15, ${secondary}15)`;
+      } else {
+        document.body.style.background = `linear-gradient(135deg, #0f0c29, ${primary}, ${secondary})`;
+      }
+      
+      // Apply to buttons
+      const gradientBg = `linear-gradient(135deg, ${primary} 0%, ${secondary} 100%)`;
+      document.querySelectorAll('.cta-button, .btn-buy, .btn-buy-modal').forEach(btn => {
+        btn.style.background = gradientBg;
+      });
+      
+      // Apply to toggle slider
+      themeToggleSlider.style.background = gradientBg;
+      
+      // Apply to orbs
+      document.querySelector('.orb1').style.background = primary;
+      document.querySelector('.orb2').style.background = secondary;
+      
+      // Apply to gradients in text
+      const textGradient = `linear-gradient(135deg, ${primary} 0%, ${secondary} 100%)`;
+      document.querySelectorAll('.logo, .price, .stat-value, .modal-title, .color-picker-title, .page-title').forEach(el => {
+        el.style.background = textGradient;
+        el.style.webkitBackgroundClip = 'text';
+        el.style.webkitTextFillColor = 'transparent';
+        el.style.backgroundClip = 'text';
+      });
+      
+      // Apply to feature titles in light mode
+      if (isLightMode) {
+        document.querySelectorAll('.hero h1, .features h2, .page-title').forEach(el => {
+          el.style.background = `linear-gradient(135deg, #1a1a2e 0%, ${primary} 100%)`;
+          el.style.webkitBackgroundClip = 'text';
+          el.style.webkitTextFillColor = 'transparent';
+          el.style.backgroundClip = 'text';
+        });
+      }
+      
+      // Apply to toast
+      document.getElementById('toast').style.background = gradientBg;
+    }
+    
+    // Initialize colors on page load
+    applyColors(savedPrimaryColor, savedSecondaryColor);
+    
+    // Auth Modal Functionality
+    const authModal = document.getElementById('auth-modal');
+    const loginBtn = document.getElementById('login-btn');
+    const closeAuthModal = document.getElementById('close-auth-modal');
+    const authTabs = document.querySelectorAll('.auth-tab');
+    const authForms = document.querySelectorAll('.auth-form');
+    const passwordToggles = document.querySelectorAll('.password-toggle');
+    
+    // Open auth modal
+    loginBtn.addEventListener('click', () => {
+      authModal.classList.add('show');
+    });
+    
+    // Close auth modal
+    closeAuthModal.addEventListener('click', () => {
+      authModal.classList.remove('show');
+    });
+    
+    authModal.querySelector('.modal-backdrop').addEventListener('click', () => {
+      authModal.classList.remove('show');
+    });
+    
+    // Tab switching
+    authTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetTab = tab.getAttribute('data-tab');
+        
+        // Update active tab
+        authTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        // Show corresponding form
+        authForms.forEach(form => {
+          form.classList.remove('active');
+          if (form.id === `${targetTab}-form`) {
+            form.classList.add('active');
+          }
+        });
+      });
+    });
+    
+    // Password toggle functionality
+    passwordToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const targetId = toggle.getAttribute('data-target');
+        const targetInput = document.getElementById(targetId);
+        
+        if (targetInput.type === 'password') {
+          targetInput.type = 'text';
+          toggle.textContent = '🙈';
+        } else {
+          targetInput.type = 'password';
+          toggle.textContent = '👁️';
+        }
+      });
+    });
+    
+    // Login form submission
+    const loginForm = document.getElementById('login-form');
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const rememberMe = document.getElementById('remember-me').checked;
+      
+      // Simulate login (in real app, this would call an API)
+      showToast(`✅ Đăng nhập thành công! Chào mừng ${email}`);
+      authModal.classList.remove('show');
+      
+      // Update login button to show user
+      loginBtn.innerHTML = `
+        <span class="auth-icon">👤</span>
+        <span class="auth-text">${email.split('@')[0]}</span>
+      `;
+      
+      // Reset form
+      loginForm.reset();
+    });
+    
+    // Register form submission
+    const registerForm = document.getElementById('register-form');
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('register-name').value;
+      const email = document.getElementById('register-email').value;
+      const password = document.getElementById('register-password').value;
+      const confirmPassword = document.getElementById('register-confirm').value;
+      
+      // Validate passwords match
+      if (password !== confirmPassword) {
+        showToast('❌ Mật khẩu xác nhận không khớp!');
+        return;
+      }
+      
+      // Validate password length
+      if (password.length < 6) {
+        showToast('❌ Mật khẩu phải có ít nhất 6 ký tự!');
+        return;
+      }
+      
+      // Simulate registration (in real app, this would call an API)
+      showToast(`✅ Đăng ký thành công! Chào mừng ${name}!`);
+      authModal.classList.remove('show');
+      
+      // Update login button to show user
+      loginBtn.innerHTML = `
+        <span class="auth-icon">👤</span>
+        <span class="auth-text">${name.split(' ')[0]}</span>
+      `;
+      
+      // Reset form
+      registerForm.reset();
+    });
+    
+    // Social login buttons
+    const socialBtns = document.querySelectorAll('.social-btn');
+    socialBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const provider = btn.getAttribute('data-provider');
+        showToast(`🔗 Đang kết nối với ${provider.charAt(0).toUpperCase() + provider.slice(1)}...`);
+        
+        // In real app, this would redirect to OAuth provider
+        setTimeout(() => {
+          showToast(`✅ Đăng nhập thành công qua ${provider.charAt(0).toUpperCase() + provider.slice(1)}!`);
+          authModal.classList.remove('show');
+          loginBtn.innerHTML = `
+            <span class="auth-icon">👤</span>
+            <span class="auth-text">User</span>
+          `;
+        }, 1500);
+      });
+    });
+    
+    // Forgot password link
+    document.querySelector('.forgot-password').addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast('📧 Link đặt lại mật khẩu đã được gửi đến email của bạn!');
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a51eedc63eefdbf',t:'MTc2NDI0OTczMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
